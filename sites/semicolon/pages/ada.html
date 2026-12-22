@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Semicolon AI — ChatGPT &amp; Beast Pipeline</title>
+  <meta name="description" content="Conversational AI chatbot uniting Semicolon coding pipelines and Beast Cosmos knowledge in a ChatGPT-style interface.">
+  <link rel="stylesheet" href="../css/style.css?v=20260823a">
+  <link rel="stylesheet" href="../css/ada-chatgpt.css?v=20261130a">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%231d4ed8'/><text x='16' y='23' font-size='22' font-family='monospace' fill='white' text-anchor='middle'>;</text></svg>">
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site-header">
+  <nav class="container nav" aria-label="Main navigation">
+    <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">;</span> Semicolon</a>
+    <ul class="nav-menu" id="navMenu">
+      <li><a class="nav-link" href="../index.html">Home</a></li>
+      <li class="has-dropdown">
+        <a class="nav-link" href="learn.html">Learn
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </a>
+        <ul class="dropdown">
+          <li><a href="learn.html?cat=Python">Python <small>Automate things, work with data</small></a></li>
+          <li><a href="learn.html?cat=Web">Web <small>HTML, CSS and JavaScript</small></a></li>
+          <li><a href="learn.html?cat=Tools">Tools <small>Git, the terminal, editors</small></a></li>
+          <li><a href="learn.html?cat=Core Skills">Core Skills <small>Debugging and problem solving</small></a></li>
+          <li><a href="learn.html?cat=Projects">Projects <small>Build and ship something real</small></a></li>
+        </ul>
+      </li>
+      <li><a class="nav-link" href="concepts.html">Concepts</a></li>
+      <li><a class="nav-link" href="playground.html">Practice</a></li>
+      <li><a class="nav-link" href="projects.html">Projects</a></li>
+      <li><a class="nav-link" href="student-hub.html">My Learning</a></li>
+      <li><a class="nav-link" href="ada.html" aria-current="page">Ada AI</a></li>
+      <li><a class="nav-link" href="blog.html">Blog</a></li>
+      <li><a class="nav-link" href="about.html">About</a></li>
+      <li><a class="nav-link" href="contact.html">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a class="btn btn--primary btn--sm nav-cta" href="https://cosmos.punah.pro/explore-3d.html">Cosmos 3D</a>
+      <button class="icon-btn" type="button" data-theme-toggle aria-pressed="false"></button>
+      <button class="icon-btn nav-toggle" type="button" aria-expanded="false" aria-controls="navMenu" aria-label="Open menu"></button>
+    </div>
+  </nav>
+</header>
+
+<main id="main" class="chatgpt-shell">
+  <!-- Left Sidebar: Chat History & Quick Bridges -->
+  <aside class="chatgpt-sidebar" id="chatgptSidebar" aria-label="Chat history">
+    <button type="button" class="chatgpt-new-btn" id="newChatBtn">+ New chat</button>
+    <div class="chatgpt-sidebar-label">Recent Conversations</div>
+    <div class="chatgpt-thread-list" id="threadList"></div>
+
+    <div class="chatgpt-sidebar-footer">
+      <span>Connected Pipelines</span>
+      <a href="https://cosmos.punah.pro/explore-3d.html">🚀 Launch Cosmos 3D Explorer</a>
+      <a href="learn.html">📚 Semicolon Tracks &amp; Video</a>
+    </div>
+  </aside>
+
+  <!-- Main ChatGPT Workspace -->
+  <section class="chatgpt-main" aria-label="Conversational AI workspace">
+    <div class="chatgpt-topbar">
+      <div class="chatgpt-pipelines" role="tablist" aria-label="AI Pipeline Selector">
+        <button type="button" class="sidebar-mobile-btn" id="mobileSidebarBtn">☰ Chats</button>
+        <button type="button" class="pipeline-tab is-active" data-pipeline="semicolon-ada">Semicolon Tutor (Ada)</button>
+        <button type="button" class="pipeline-tab" data-pipeline="beast-cosmos">Beast × Cosmos Bridge</button>
+        <button type="button" class="pipeline-tab" data-pipeline="fullstack-pipeline">Full-Stack Pipeline</button>
+      </div>
+      <div class="chatgpt-status" id="chatgptStatus">Connecting pipeline…</div>
+    </div>
+
+    <div class="chatgpt-feed" id="chatgptFeed" aria-live="polite"></div>
+
+    <div class="chatgpt-composer-wrap">
+      <form class="chatgpt-composer" id="chatgptForm">
+        <label class="sr-only" for="chatgptInput">Message Semicolon AI</label>
+        <textarea id="chatgptInput" rows="1" placeholder="Message Semicolon AI — ask a coding question, paste an error, or explore Cosmos planets..." required></textarea>
+        <div class="composer-actions">
+          <button type="button" class="btn btn--ghost btn--sm" id="chatgptRegen" hidden>Regenerate</button>
+          <button type="button" class="btn btn--ghost btn--sm" id="chatgptStop" hidden>Stop</button>
+          <button type="submit" class="btn btn--primary btn--sm" id="chatgptSend">Send</button>
+        </div>
+      </form>
+      <div class="chatgpt-hint">
+        <span>Enter to send · Shift+Enter for newline</span>
+        <span>Unified Ada &amp; Beast Backend Pipeline</span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="../js/config.js"></script>
+<script src="../js/data.js"></script>
+<script src="../components/ui.js"></script>
+<script src="../js/main.js"></script>
+<script src="../js/ada-api.js"></script>
+<script src="../js/ada-chatgpt.js"></script>
+</body>
+</html>

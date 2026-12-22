@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3D Planet Explorer Game — Cosmos</title>
+  <meta name="description" content="Pilot your explorer craft through the 3D Solar System, scan all planets, and see their programming parallels in Semicolon.">
+  <link rel="stylesheet" href="css/style.css?v=20260823a">
+  <link rel="stylesheet" href="css/explore-3d.css?v=20261130a">
+</head>
+<body class="explore-body">
+
+<header class="site-header">
+  <nav class="wrap nav" aria-label="Main">
+    <a class="logo" href="index.html"><span class="logo-mark" aria-hidden="true"></span> COSMOS</a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="navLinks" aria-label="Toggle menu">☰</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="planets.html">Planets</a></li>
+      <li><a href="explore-3d.html" aria-current="page">3D Game</a></li>
+      <li><a href="constellations.html">Constellations</a></li>
+      <li><a href="moon.html">Moon</a></li>
+      <li><a href="facts.html">Facts</a></li>
+      <li><a href="quiz.html">Quiz</a></li>
+      <li><a href="beast.html">Beast</a></li>
+      <li><a href="ada.html">Ada</a></li>
+      <li><a href="knowledge.html">Learn</a></li>
+      <li><a href="about.html">About</a></li>
+      <li id="navAccount"></li>
+    </ul>
+  </nav>
+</header>
+
+<main class="explore-stage">
+  <div id="exploreCanvasWrap" data-testid="cosmos-3d-canvas"></div>
+
+  <!-- Top-left Mission Progress HUD -->
+  <aside class="hud-mission" aria-label="Mission progress">
+    <div class="hud-kicker">Cosmos 3D Mission</div>
+    <h1 class="hud-title">Solar Explorer</h1>
+    <div class="hud-progress-row">
+      <span id="discoveredCount">0 / 9 Bodies Scanned</span>
+      <span id="nearestBadge">Open Space</span>
+    </div>
+    <div class="hud-progress-bar">
+      <div class="hud-progress-fill" id="progressFill"></div>
+    </div>
+    <div class="hud-controls-hint">
+      Fly with <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or Arrows, <kbd>Space</kbd>/<kbd>Shift</kbd> up/down, or click any planet below to warp.
+    </div>
+  </aside>
+
+  <!-- Right Planet Scanner + Semicolon Parallel Card -->
+  <aside class="scanner-panel" id="scannerPanel" aria-label="Planet scanner">
+    <div class="scanner-header">
+      <div>
+        <div class="scanner-badge" id="scannerBadge">Planet Scanner</div>
+        <h2 class="scanner-name" id="scannerName">Earth</h2>
+      </div>
+      <button type="button" class="scanner-close" id="scannerClose" aria-label="Close scanner">×</button>
+    </div>
+    <p class="scanner-fact" id="scannerFact"></p>
+    <div class="scanner-stats" id="scannerStats"></div>
+
+    <div class="semicolon-bridge-box">
+      <div class="semicolon-bridge-title">What is like that in Semicolon</div>
+      <div class="semicolon-bridge-concept" id="semicolonConcept"></div>
+      <p class="semicolon-bridge-summary" id="semicolonSummary"></p>
+      <pre class="semicolon-code-preview"><code id="semicolonCode"></code></pre>
+      <div class="scanner-actions">
+        <a class="btn btn-primary" id="semicolonLink" href="/semicolon/pages/ada.html">Ask Semicolon AI →</a>
+        <a class="btn btn-ghost" href="beast.html">Ask Beast</a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Collapsible Bottom Control & Quick-Warp Dock -->
+  <div class="explore-dock-wrap">
+    <button type="button" class="dock-toggle-btn" id="dockToggleBtn">▾ Hide Controls</button>
+    <div class="explore-dock" id="exploreDock">
+      <div class="warp-strip" id="warpStrip" aria-label="Quick warp to planet"></div>
+      <div class="flight-pad" aria-label="On-screen flight controls">
+        <button type="button" class="pad-btn" data-pad="KeyA" aria-label="Turn left">◀</button>
+        <button type="button" class="pad-btn" data-pad="KeyW" aria-label="Fly forward">▲</button>
+        <button type="button" class="pad-btn" data-pad="KeyS" aria-label="Fly backward">▼</button>
+        <button type="button" class="pad-btn" data-pad="KeyD" aria-label="Turn right">▶</button>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script src="js/main.js"></script>
+<script src="js/account.js"></script>
+<script type="module" src="js/explore-3d.js"></script>
+</body>
+</html>

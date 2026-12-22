@@ -1,0 +1,1929 @@
+diff --git a/css/ada-chatgpt.css b/css/ada-chatgpt.css
+new file mode 100644
+index 0000000..b9b1b7a
+--- /dev/null
++++ b/css/ada-chatgpt.css
+@@ -0,0 +1,591 @@
++/* ===================================================================
++   ada-chatgpt.css — ChatGPT-style AI & Beast/Semicolon Pipeline UI
++   Respects Semicolon's light & dark theme CSS variables (--bg, --surface,
++   --border, --text, --text-muted, --primary, --mono).
++   =================================================================== */
++
++.chatgpt-shell {
++  display: grid;
++  grid-template-columns: 270px minmax(0, 1fr);
++  min-height: calc(100vh - 70px);
++  background: var(--bg);
++  border-top: 1px solid var(--border);
++}
++
++/* Left Sidebar: Conversations & Pipelines */
++.chatgpt-sidebar {
++  background: var(--surface-2);
++  border-right: 1px solid var(--border);
++  display: flex;
++  flex-direction: column;
++  padding: 14px;
++  gap: 14px;
++}
++
++.chatgpt-new-btn {
++  width: 100%;
++  display: flex;
++  align-items: center;
++  justify-content: center;
++  gap: 8px;
++  padding: 10px 14px;
++  border-radius: var(--radius-sm);
++  border: 1px solid var(--border-strong);
++  background: var(--surface);
++  color: var(--text);
++  font: inherit;
++  font-weight: 600;
++  font-size: 0.9rem;
++  cursor: pointer;
++  transition: background 0.15s, border-color 0.15s;
++}
++
++.chatgpt-new-btn:hover {
++  border-color: var(--primary);
++  background: var(--primary-soft);
++}
++
++.chatgpt-sidebar-label {
++  font-size: 0.72rem;
++  text-transform: uppercase;
++  letter-spacing: 0.08em;
++  color: var(--text-subtle);
++  font-weight: 700;
++  padding: 0 4px;
++}
++
++.chatgpt-thread-list {
++  flex: 1;
++  overflow-y: auto;
++  display: flex;
++  flex-direction: column;
++  gap: 4px;
++}
++
++.chatgpt-thread-item {
++  display: flex;
++  align-items: center;
++  justify-content: space-between;
++  gap: 6px;
++  padding: 9px 10px;
++  border-radius: var(--radius-sm);
++  border: 1px solid transparent;
++  background: transparent;
++  color: var(--text-muted);
++  font: inherit;
++  font-size: 0.86rem;
++  text-align: left;
++  cursor: pointer;
++  width: 100%;
++}
++
++.chatgpt-thread-item:hover {
++  background: var(--surface);
++  color: var(--text);
++}
++
++.chatgpt-thread-item.is-active {
++  background: var(--surface);
++  border-color: var(--border);
++  color: var(--text);
++  font-weight: 600;
++  box-shadow: var(--shadow-sm);
++}
++
++.chatgpt-thread-title {
++  overflow: hidden;
++  text-overflow: ellipsis;
++  white-space: nowrap;
++  flex: 1;
++}
++
++.chatgpt-thread-del {
++  background: none;
++  border: none;
++  color: var(--text-subtle);
++  cursor: pointer;
++  font-size: 0.9rem;
++  padding: 2px 5px;
++  border-radius: 4px;
++}
++
++.chatgpt-thread-del:hover {
++  color: var(--danger);
++  background: var(--danger-soft);
++}
++
++.chatgpt-sidebar-footer {
++  border-top: 1px solid var(--border);
++  padding-top: 12px;
++  font-size: 0.8rem;
++  color: var(--text-muted);
++  display: flex;
++  flex-direction: column;
++  gap: 6px;
++}
++
++.chatgpt-sidebar-footer a {
++  color: var(--primary);
++  text-decoration: none;
++  font-weight: 600;
++}
++
++/* Main Workspace */
++.chatgpt-main {
++  display: flex;
++  flex-direction: column;
++  min-width: 0;
++  height: calc(100vh - 70px);
++}
++
++.chatgpt-topbar {
++  display: flex;
++  align-items: center;
++  justify-content: space-between;
++  gap: 12px;
++  padding: 12px 20px;
++  border-bottom: 1px solid var(--border);
++  background: var(--surface);
++  flex-wrap: wrap;
++}
++
++.chatgpt-pipelines {
++  display: flex;
++  align-items: center;
++  gap: 6px;
++  flex-wrap: wrap;
++}
++
++.pipeline-tab {
++  padding: 6px 12px;
++  border-radius: 999px;
++  border: 1px solid var(--border);
++  background: var(--surface-2);
++  color: var(--text-muted);
++  font: inherit;
++  font-size: 0.82rem;
++  font-weight: 600;
++  cursor: pointer;
++  white-space: nowrap;
++  transition: all 0.15s;
++}
++
++.pipeline-tab:hover {
++  color: var(--text);
++  border-color: var(--border-strong);
++}
++
++.pipeline-tab.is-active {
++  background: var(--primary);
++  border-color: var(--primary);
++  color: #ffffff;
++}
++
++.chatgpt-status {
++  font-size: 0.78rem;
++  font-family: var(--mono);
++  color: var(--text-muted);
++  display: flex;
++  align-items: center;
++  gap: 8px;
++}
++
++.sidebar-mobile-btn {
++  display: none;
++  padding: 6px 10px;
++  border-radius: 8px;
++  border: 1px solid var(--border);
++  background: var(--surface-2);
++  color: var(--text);
++  font: inherit;
++  font-size: 0.82rem;
++  cursor: pointer;
++}
++
++/* Message Feed */
++.chatgpt-feed {
++  flex: 1;
++  overflow-y: auto;
++  padding: 24px 20px;
++  display: flex;
++  flex-direction: column;
++  gap: 20px;
++}
++
++.chatgpt-empty {
++  max-width: 720px;
++  margin: auto;
++  text-align: center;
++  padding: 24px 12px;
++}
++
++.chatgpt-empty h1 {
++  font-size: clamp(1.6rem, 3vw, 2.2rem);
++  margin-bottom: 8px;
++}
++
++.chatgpt-empty p {
++  color: var(--text-muted);
++  max-width: 54ch;
++  margin: 0 auto 22px;
++}
++
++.chatgpt-starters {
++  display: grid;
++  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
++  gap: 10px;
++  text-align: left;
++}
++
++.starter-card {
++  padding: 12px 14px;
++  border-radius: var(--radius);
++  border: 1px solid var(--border);
++  background: var(--surface);
++  color: var(--text);
++  font: inherit;
++  font-size: 0.86rem;
++  text-align: left;
++  cursor: pointer;
++  box-shadow: var(--shadow-sm);
++  transition: border-color 0.15s, transform 0.15s;
++}
++
++.starter-card:hover {
++  border-color: var(--primary);
++  transform: translateY(-2px);
++}
++
++.starter-card small {
++  display: block;
++  color: var(--text-subtle);
++  font-size: 0.74rem;
++  margin-bottom: 4px;
++  font-weight: 600;
++}
++
++.chat-msg {
++  display: flex;
++  gap: 14px;
++  max-width: 820px;
++  width: 100%;
++  margin: 0 auto;
++  align-items: flex-start;
++}
++
++.chat-msg--user {
++  flex-direction: row-reverse;
++}
++
++.chat-avatar {
++  width: 34px;
++  height: 34px;
++  border-radius: 10px;
++  display: flex;
++  align-items: center;
++  justify-content: center;
++  font-weight: 700;
++  font-size: 0.84rem;
++  flex-shrink: 0;
++}
++
++.chat-avatar--bot {
++  background: var(--primary);
++  color: #ffffff;
++}
++
++.chat-avatar--user {
++  background: var(--accent);
++  color: #ffffff;
++}
++
++.chat-bubble {
++  padding: 13px 16px;
++  border-radius: 16px;
++  font-size: 0.94rem;
++  line-height: 1.6;
++  max-width: min(700px, 85%);
++  min-width: 0;
++}
++
++.chat-msg--bot .chat-bubble {
++  background: var(--surface-2);
++  border: 1px solid var(--border);
++  color: var(--text);
++  border-top-left-radius: 4px;
++}
++
++.chat-msg--user .chat-bubble {
++  background: var(--primary);
++  color: #ffffff;
++  border-top-right-radius: 4px;
++}
++
++.chat-msg--user .chat-bubble p,
++.chat-msg--user .chat-bubble li,
++.chat-msg--user .chat-bubble strong {
++  color: #ffffff;
++}
++
++.chat-msg--user .chat-bubble code {
++  background: rgba(255, 255, 255, 0.18);
++  border-color: rgba(255, 255, 255, 0.28);
++  color: #ffffff;
++}
++
++.chat-bubble p {
++  margin: 0 0 10px;
++}
++
++.chat-bubble p:last-child {
++  margin-bottom: 0;
++}
++
++.chat-meta {
++  display: flex;
++  align-items: center;
++  gap: 10px;
++  margin-top: 6px;
++  font-size: 0.74rem;
++  color: var(--text-subtle);
++}
++
++.ada-code {
++  margin: 10px 0;
++  border-radius: 10px;
++  overflow: hidden;
++  border: 1px solid #263147;
++  background: #0d1322;
++  color: #e2e8f0;
++}
++
++.ada-code .code-wrap {
++  margin: 0;
++}
++
++.ada-code .code-copy-btn {
++  display: none;
++}
++
++.ada-code-bar {
++  display: flex;
++  align-items: center;
++  justify-content: space-between;
++  padding: 6px 12px;
++  background: #161f33;
++  font-family: var(--mono);
++  font-size: 0.74rem;
++  color: #94a3b8;
++}
++
++.ada-copy {
++  background: rgba(255, 255, 255, 0.08);
++  border: 1px solid rgba(255, 255, 255, 0.16);
++  color: #f8fafc;
++  border-radius: 5px;
++  padding: 2px 8px;
++  font-size: 0.72rem;
++  cursor: pointer;
++}
++
++.ada-code pre {
++  margin: 0;
++  padding: 12px !important;
++  overflow-x: auto;
++  font-family: var(--mono);
++  font-size: 0.83rem;
++  line-height: 1.5;
++  background: #0d1322;
++  border: none;
++  border-radius: 0;
++  color: #e2e8f0;
++}
++
++.ada-code pre code {
++  background: transparent;
++  border: none;
++  padding: 0;
++  color: #e2e8f0;
++}
++
++/* Composer */
++.chatgpt-composer-wrap {
++  padding: 14px 20px 18px;
++  border-top: 1px solid var(--border);
++  background: var(--surface);
++}
++
++.chatgpt-composer {
++  max-width: 820px;
++  margin: 0 auto;
++  display: flex;
++  align-items: flex-end;
++  gap: 10px;
++  padding: 10px 12px;
++  border-radius: 16px;
++  border: 1px solid var(--border-strong);
++  background: var(--bg);
++  box-shadow: var(--shadow-sm);
++}
++
++.chatgpt-composer:focus-within {
++  border-color: var(--primary);
++  box-shadow: 0 0 0 3px var(--primary-ring);
++}
++
++.chatgpt-composer textarea {
++  flex: 1;
++  min-width: 0;
++  border: none;
++  background: transparent;
++  color: var(--text);
++  font: inherit;
++  font-size: 0.95rem;
++  line-height: 1.45;
++  resize: none;
++  max-height: 180px;
++  padding: 4px 6px;
++  outline: none;
++}
++
++.composer-actions {
++  display: flex;
++  align-items: center;
++  gap: 6px;
++  flex-shrink: 0;
++}
++
++.chatgpt-hint {
++  max-width: 820px;
++  margin: 6px auto 0;
++  display: flex;
++  justify-content: space-between;
++  font-size: 0.74rem;
++  color: var(--text-subtle);
++}
++
++@media (max-width: 860px) {
++  .chatgpt-shell {
++    grid-template-columns: 1fr;
++  }
++  .chatgpt-sidebar {
++    display: none;
++    position: fixed;
++    top: 66px;
++    left: 0;
++    bottom: 0;
++    width: 270px;
++    z-index: 60;
++    box-shadow: var(--shadow-lg);
++  }
++  .chatgpt-sidebar.is-open {
++    display: flex;
++  }
++  .sidebar-mobile-btn {
++    display: inline-flex;
++  }
++}
++
++@media (max-width: 640px) {
++  .chatgpt-composer-wrap {
++    padding: 10px 12px 14px;
++  }
++  .chatgpt-composer {
++    flex-direction: column;
++    align-items: stretch;
++    gap: 8px;
++  }
++  .chatgpt-composer textarea {
++    width: 100%;
++    min-height: 44px;
++  }
++  .composer-actions {
++    width: 100%;
++    justify-content: flex-end;
++  }
++}
++
++/* Interactive Video Player Styles for Semicolon About & Learn */
++.semicolon-video-card {
++  margin: 1.5rem 0 2.2rem;
++  border-radius: var(--radius);
++  border: 1px solid var(--border-strong);
++  background: var(--surface);
++  overflow: hidden;
++  box-shadow: var(--shadow);
++}
++.sv-stage {
++  position: relative;
++  background: #0b1220;
++  border-bottom: 1px solid var(--border);
++}
++.sv-canvas {
++  display: block;
++  width: 100%;
++  height: auto;
++  aspect-ratio: 800 / 340;
++}
++.sv-overlay-btn {
++  position: absolute;
++  top: 50%;
++  left: 50%;
++  transform: translate(-50%, -50%);
++  padding: 12px 22px;
++  border-radius: 999px;
++  border: none;
++  background: var(--primary);
++  color: #ffffff;
++  font: inherit;
++  font-weight: 600;
++  font-size: 0.94rem;
++  cursor: pointer;
++  box-shadow: var(--shadow-lg);
++}
++.sv-caption {
++  padding: 12px 18px;
++  background: var(--surface-2);
++  border-bottom: 1px solid var(--border);
++  font-size: 0.92rem;
++  color: var(--text);
++  min-height: 3.4rem;
++}
++.sv-controls {
++  display: flex;
++  align-items: center;
++  gap: 12px;
++  padding: 10px 18px;
++  border-bottom: 1px solid var(--border);
++}
++.sv-scrubber {
++  flex: 1;
++  accent-color: var(--primary);
++  cursor: pointer;
++}
++.sv-time {
++  font-family: var(--mono);
++  font-size: 0.8rem;
++  color: var(--text-muted);
++  font-variant-numeric: tabular-nums;
++}
++.sv-chapters {
++  display: flex;
++  flex-wrap: wrap;
++  gap: 8px;
++  padding: 12px 18px;
++}
++.sv-ch-btn {
++  padding: 6px 12px;
++  border-radius: 999px;
++  border: 1px solid var(--border);
++  background: var(--surface-2);
++  color: var(--text-muted);
++  font: inherit;
++  font-size: 0.8rem;
++  font-weight: 600;
++  cursor: pointer;
++}
++.sv-ch-btn.is-active {
++  background: var(--primary);
++  border-color: var(--primary);
++  color: #ffffff;
++}
+diff --git a/css/style.css b/css/style.css
+index b809c90..96670fe 100644
+--- a/css/style.css
++++ b/css/style.css
+@@ -309,11 +309,12 @@ pre code { background: none; border: none; padding: 0; }
+ .nav-menu { display: flex; align-items: center; gap: .15rem; list-style: none; margin: 0; padding: 0; }
+ .nav-link {
+   display: flex; align-items: center; gap: .3rem;
+-  padding: .5rem .85rem;
++  padding: .5rem .65rem;
+   border-radius: 8px;
+   color: var(--text-muted);
+-  font-size: .93rem;
++  font-size: .92rem;
+   font-weight: 500;
++  white-space: nowrap;
+   transition: color .18s, background-color .18s;
+ }
+ .nav-link:hover { color: var(--text); background: var(--surface-2); text-decoration: none; }
+diff --git a/index.html b/index.html
+index 413fd99..4befc36 100644
+--- a/index.html
++++ b/index.html
+@@ -75,15 +75,15 @@
+         <span class="pill"><b>FREE</b> Plain English · no account</span>
+         <h1>Learn. Code. <em>Build.</em></h1>
+         <p class="lede">
+-          Semicolon is a coding school: tracks, practice, and projects.
+-          Ada is a real chat inside it — ask anything, paste broken code, and learn with follow-ups.
++          Semicolon is a coding school: tracks, practice, interactive video lessons, and a full
++          ChatGPT-style AI &amp; Beast pipeline — ask anything, paste broken code, or connect planets from Cosmos 3D.
+         </p>
+         <div class="btn-row">
+-          <a class="btn btn--primary" href="pages/learn.html">
+-            Browse the tracks
++          <a class="btn btn--primary" href="pages/ada.html">
++            Launch Semicolon AI Chat
+             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+           </a>
+-          <a class="btn btn--ghost" href="pages/ada.html">Chat with Ada</a>
++          <a class="btn btn--ghost" href="pages/learn.html">Browse the tracks</a>
+         </div>
+ 
+         <div class="hero-stats">
+diff --git a/js/ada-chatgpt.js b/js/ada-chatgpt.js
+new file mode 100644
+index 0000000..3c7d0b2
+--- /dev/null
++++ b/js/ada-chatgpt.js
+@@ -0,0 +1,402 @@
++/* ===================================================================
++   ada-chatgpt.js — Real ChatGPT-style Conversational AI &
++   Unified Semicolon + Beast Pipeline Workspace
++   =================================================================== */
++
++(function () {
++  "use strict";
++
++  var feed = document.getElementById("chatgptFeed");
++  var form = document.getElementById("chatgptForm");
++  var input = document.getElementById("chatgptInput");
++  var sendBtn = document.getElementById("chatgptSend");
++  var stopBtn = document.getElementById("chatgptStop");
++  var regenBtn = document.getElementById("chatgptRegen");
++  var newChatBtn = document.getElementById("newChatBtn");
++  var threadListEl = document.getElementById("threadList");
++  var statusEl = document.getElementById("chatgptStatus");
++  var pipelineBtns = document.querySelectorAll("[data-pipeline]");
++  var sidebarEl = document.getElementById("chatgptSidebar");
++  var mobileSidebarBtn = document.getElementById("mobileSidebarBtn");
++
++  if (!feed || !form || !input || !window.AdaAPI) return;
++
++  var STORAGE_KEY = "semicolon_chatgpt_threads_v1";
++  var activePipeline = "semicolon-ada";
++  var controller = null;
++  var threads = [];
++  var activeThreadId = null;
++
++  var PIPELINE_META = {
++    "semicolon-ada": {
++      label: "Semicolon Tutor (Ada)",
++      welcome: "Ask anything about Python, HTML, CSS, JavaScript, Git, or paste broken code to debug step-by-step.",
++      starters: [
++        { tag: "Python", title: "Explain for-loops with a real example", prompt: "Explain how for-loops work in Python with a step-by-step code example." },
++        { tag: "Debugging", title: "Why does TypeError happen in Python?", prompt: "Why do beginners hit TypeError when using input() in Python, and how do I fix it?" },
++        { tag: "Web Dev", title: "Build a clean responsive card in HTML/CSS", prompt: "Show me how to build a responsive card component with HTML and modern CSS Grid." }
++      ]
++    },
++    "beast-cosmos": {
++      label: "Beast × Cosmos Bridge",
++      welcome: "Unified Beast & Semicolon pipeline — explore how planets, gravity, and Cosmos 3D physics connect directly to real code.",
++      starters: [
++        { tag: "Cosmos 3D", title: "How does Saturn's rings compare to CSS layout?", prompt: "How does Saturn and its concentric rings in Cosmos compare to CSS Box Model and Grid?" },
++        { tag: "Physics → Code", title: "Write a Python orbital speed calculator", prompt: "Write a clean Python function that calculates orbital speed around Earth or Mars." },
++        { tag: "Beast AI", title: "Compare Jupiter's moons to JavaScript arrays", prompt: "Explain how Jupiter's 95 moons work like a JavaScript array or Python list." }
++      ]
++    },
++    "fullstack-pipeline": {
++      label: "Full-Stack Builder Pipeline",
++      welcome: "End-to-end engineering pipeline — design APIs, Express backends, database schemas, and modular UI components.",
++      starters: [
++        { tag: "Backend API", title: "Design a clean Express REST endpoint", prompt: "Show me how to structure a clean Express REST API endpoint with validation and JSON error handling." },
++        { tag: "Async JS", title: "Fetch data safely with try/catch & AbortController", prompt: "Show a clean JavaScript fetch wrapper with AbortController timeout and error handling." },
++        { tag: "Architecture", title: "How do Cosmos and Semicolon share a backend?", prompt: "Explain how Cosmos and Semicolon share one unified Node/Express backend and API layer." }
++      ]
++    }
++  };
++
++  function loadThreads() {
++    try {
++      var raw = localStorage.getItem(STORAGE_KEY);
++      threads = raw ? JSON.parse(raw) : [];
++      if (!Array.isArray(threads)) threads = [];
++    } catch {
++      threads = [];
++    }
++    if (!threads.length) {
++      createNewThread(false);
++    } else {
++      activeThreadId = threads[0].id;
++    }
++  }
++
++  function saveThreads() {
++    try {
++      localStorage.setItem(STORAGE_KEY, JSON.stringify(threads.slice(0, 25)));
++    } catch {
++      // ignore storage quota errors
++    }
++  }
++
++  function getActiveThread() {
++    return threads.find(function (t) { return t.id === activeThreadId; }) || threads[0];
++  }
++
++  function createNewThread(render) {
++    var id = "chat-" + Date.now() + "-" + Math.random().toString(36).slice(2, 6);
++    var t = {
++      id: id,
++      title: "New conversation",
++      pipeline: activePipeline,
++      messages: []
++    };
++    threads.unshift(t);
++    activeThreadId = id;
++    saveThreads();
++    if (render !== false) renderAll();
++    return t;
++  }
++
++  function deleteThread(id) {
++    threads = threads.filter(function (t) { return t.id !== id; });
++    if (!threads.length) {
++      createNewThread(false);
++    } else if (activeThreadId === id) {
++      activeThreadId = threads[0].id;
++    }
++    saveThreads();
++    renderAll();
++  }
++
++  function renderSidebar() {
++    if (!threadListEl) return;
++    threadListEl.innerHTML = "";
++    threads.forEach(function (t) {
++      var row = document.createElement("div");
++      row.className = "chatgpt-thread-item" + (t.id === activeThreadId ? " is-active" : "");
++
++      var titleBtn = document.createElement("button");
++      titleBtn.type = "button";
++      titleBtn.className = "chatgpt-thread-title";
++      titleBtn.style.cssText = "background:none;border:none;color:inherit;font:inherit;text-align:left;cursor:pointer;padding:0;";
++      titleBtn.textContent = t.title;
++      titleBtn.addEventListener("click", function () {
++        activeThreadId = t.id;
++        activePipeline = t.pipeline || activePipeline;
++        if (sidebarEl) sidebarEl.classList.remove("is-open");
++        renderAll();
++      });
++
++      var delBtn = document.createElement("button");
++      delBtn.type = "button";
++      delBtn.className = "chatgpt-thread-del";
++      delBtn.setAttribute("aria-label", "Delete conversation " + t.title);
++      delBtn.textContent = "×";
++      delBtn.addEventListener("click", function (e) {
++        e.stopPropagation();
++        deleteThread(t.id);
++      });
++
++      row.appendChild(titleBtn);
++      row.appendChild(delBtn);
++      threadListEl.appendChild(row);
++    });
++  }
++
++  function addCopyHandlers(container) {
++    container.querySelectorAll(".ada-copy").forEach(function (btn) {
++      btn.addEventListener("click", function () {
++        var id = btn.getAttribute("data-copy");
++        var code = container.querySelector('code[data-copy-src="' + id + '"]');
++        if (code && navigator.clipboard) {
++          navigator.clipboard.writeText(code.textContent || "");
++          btn.textContent = "Copied";
++          setTimeout(function () { btn.textContent = "Copy"; }, 1400);
++        }
++      });
++    });
++  }
++
++  function renderFeed() {
++    var thread = getActiveThread();
++    feed.innerHTML = "";
++
++    pipelineBtns.forEach(function (btn) {
++      var p = btn.getAttribute("data-pipeline");
++      btn.classList.toggle("is-active", p === activePipeline);
++    });
++
++    if (!thread || !thread.messages.length) {
++      var meta = PIPELINE_META[activePipeline] || PIPELINE_META["semicolon-ada"];
++      var empty = document.createElement("div");
++      empty.className = "chatgpt-empty";
++      empty.innerHTML =
++        '<h1>Semicolon AI · ' + window.AdaAPI.escapeHtml(meta.label) + '</h1>' +
++        '<p>' + window.AdaAPI.escapeHtml(meta.welcome) + '</p>' +
++        '<div class="chatgpt-starters"></div>';
++
++      var startersBox = empty.querySelector(".chatgpt-starters");
++      meta.starters.forEach(function (s) {
++        var card = document.createElement("button");
++        card.type = "button";
++        card.className = "starter-card";
++        card.innerHTML = "<small>" + window.AdaAPI.escapeHtml(s.tag) + "</small>" + window.AdaAPI.escapeHtml(s.title);
++        card.addEventListener("click", function () {
++          sendMessage(s.prompt);
++        });
++        startersBox.appendChild(card);
++      });
++      feed.appendChild(empty);
++      if (regenBtn) regenBtn.hidden = true;
++      return;
++    }
++
++    thread.messages.forEach(function (msg) {
++      var row = document.createElement("div");
++      row.className = "chat-msg " + (msg.role === "user" ? "chat-msg--user" : "chat-msg--bot");
++
++      var avatar = document.createElement("div");
++      avatar.className = "chat-avatar " + (msg.role === "user" ? "chat-avatar--user" : "chat-avatar--bot");
++      avatar.textContent = msg.role === "user" ? "You" : "AI";
++
++      var bodyWrap = document.createElement("div");
++      bodyWrap.style.minWidth = "0";
++      bodyWrap.style.maxWidth = "85%";
++
++      var bubble = document.createElement("div");
++      bubble.className = "chat-bubble";
++      bubble.style.maxWidth = "100%";
++      bubble.innerHTML = msg.role === "user"
++        ? "<p>" + window.AdaAPI.escapeHtml(msg.content).replace(/\n/g, "<br>") + "</p>"
++        : window.AdaAPI.renderMarkdown(msg.content);
++
++      addCopyHandlers(bubble);
++
++      var metaRow = document.createElement("div");
++      metaRow.className = "chat-meta";
++      metaRow.textContent = (msg.pipelineLabel || "Semicolon AI") + (msg.time ? " · " + msg.time : "");
++
++      bodyWrap.appendChild(bubble);
++      bodyWrap.appendChild(metaRow);
++      row.appendChild(avatar);
++      row.appendChild(bodyWrap);
++      feed.appendChild(row);
++    });
++
++    if (regenBtn) {
++      var last = thread.messages[thread.messages.length - 1];
++      regenBtn.hidden = !(last && last.role === "assistant");
++    }
++
++    feed.scrollTop = feed.scrollHeight;
++  }
++
++  function renderAll() {
++    renderSidebar();
++    renderFeed();
++  }
++
++  function setBusy(busy) {
++    sendBtn.disabled = busy;
++    if (stopBtn) stopBtn.hidden = !busy;
++    if (regenBtn && busy) regenBtn.hidden = true;
++  }
++
++  function sendMessage(rawText) {
++    var text = String(rawText || "").trim();
++    if (!text) return;
++
++    var thread = getActiveThread();
++    thread.pipeline = activePipeline;
++    if (!thread.messages.length) {
++      thread.title = text.length > 34 ? text.slice(0, 34) + "…" : text;
++    }
++
++    var now = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
++    var meta = PIPELINE_META[activePipeline] || PIPELINE_META["semicolon-ada"];
++
++    thread.messages.push({
++      role: "user",
++      content: text,
++      pipelineLabel: "You",
++      time: now
++    });
++    input.value = "";
++    input.style.height = "auto";
++    saveThreads();
++    renderAll();
++
++    // Append temporary thinking bubble
++    var thinkingRow = document.createElement("div");
++    thinkingRow.className = "chat-msg chat-msg--bot";
++    thinkingRow.innerHTML =
++      '<div class="chat-avatar chat-avatar--bot">AI</div>' +
++      '<div class="chat-bubble"><em>' + window.AdaAPI.escapeHtml(meta.label) + ' is thinking…</em></div>';
++    feed.appendChild(thinkingRow);
++    feed.scrollTop = feed.scrollHeight;
++
++    setBusy(true);
++    controller = new AbortController();
++
++    var historyPayload = thread.messages.slice(0, -1).slice(-20).map(function (m) {
++      return { role: m.role, content: m.content };
++    });
++
++    window.AdaAPI.ask({
++      abort: controller,
++      mode: activePipeline,
++      message: text,
++      history: historyPayload
++    }).then(function (data) {
++      var reply = (data && data.reply) || window.AdaAPI.FAIL;
++      thread.messages.push({
++        role: "assistant",
++        content: reply,
++        pipelineLabel: meta.label,
++        time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
++      });
++      saveThreads();
++    }).finally(function () {
++      setBusy(false);
++      controller = null;
++      renderAll();
++    });
++  }
++
++  form.addEventListener("submit", function (e) {
++    e.preventDefault();
++    sendMessage(input.value);
++  });
++
++  input.addEventListener("keydown", function (e) {
++    if (e.key === "Enter" && !e.shiftKey) {
++      e.preventDefault();
++      form.requestSubmit();
++    }
++  });
++
++  input.addEventListener("input", function () {
++    input.style.height = "auto";
++    input.style.height = Math.min(input.scrollHeight, 180) + "px";
++  });
++
++  if (stopBtn) {
++    stopBtn.addEventListener("click", function () {
++      if (controller) controller.abort();
++    });
++  }
++
++  if (regenBtn) {
++    regenBtn.addEventListener("click", function () {
++      var thread = getActiveThread();
++      if (!thread || thread.messages.length < 2) return;
++      if (thread.messages[thread.messages.length - 1].role === "assistant") {
++        thread.messages.pop();
++      }
++      var lastUser = thread.messages.pop();
++      if (lastUser) sendMessage(lastUser.content);
++    });
++  }
++
++  if (newChatBtn) {
++    newChatBtn.addEventListener("click", function () {
++      createNewThread(true);
++      input.focus();
++    });
++  }
++
++  pipelineBtns.forEach(function (btn) {
++    btn.addEventListener("click", function () {
++      activePipeline = btn.getAttribute("data-pipeline") || "semicolon-ada";
++      var thread = getActiveThread();
++      if (thread && !thread.messages.length) {
++        thread.pipeline = activePipeline;
++      }
++      renderFeed();
++    });
++  });
++
++  if (mobileSidebarBtn && sidebarEl) {
++    mobileSidebarBtn.addEventListener("click", function () {
++      sidebarEl.classList.toggle("is-open");
++    });
++  }
++
++  function refreshStatus() {
++    if (!statusEl) return;
++    fetch("/api/ada")
++      .then(function (r) { return r.json(); })
++      .then(function (info) {
++        if (info && info.model && info.api) {
++          statusEl.textContent = "Live Pipeline · " + info.model;
++        } else {
++          statusEl.textContent = "Local Knowledge Fallback";
++        }
++      })
++      .catch(function () {
++        statusEl.textContent = "Local Knowledge Fallback";
++      });
++  }
++
++  loadThreads();
++  renderAll();
++  refreshStatus();
++
++  // Support deep links from Cosmos 3D Explorer (?topic=...&planet=...&pipeline=...)
++  var params = new URLSearchParams(window.location.search);
++  var topic = params.get("topic");
++  var planet = params.get("planet");
++  var pipelineParam = params.get("pipeline");
++  if (pipelineParam && PIPELINE_META[pipelineParam]) {
++    activePipeline = pipelineParam;
++  }
++  if (topic) {
++    createNewThread(true);
++    var promptText = planet
++      ? "I just scanned " + planet + " in Cosmos 3D Explorer! Explain how " + topic + " works in code and compare it to " + planet + "."
++      : "Explain " + topic + " clearly with a working code example.";
++    sendMessage(promptText);
++  }
++})();
+diff --git a/js/main.js b/js/main.js
+index 2dc5c4b..faeb2d6 100644
+--- a/js/main.js
++++ b/js/main.js
+@@ -422,4 +422,11 @@
+   } else {
+     setupCodeCopy();
+   }
++
++  /* Route cross-site links locally when mounted at /semicolon/ */
++  if (window.location.pathname.indexOf("/semicolon") === 0) {
++    document.querySelectorAll('a[href^="https://cosmos.punah.pro"]').forEach(function (a) {
++      a.setAttribute("href", a.getAttribute("href").replace("https://cosmos.punah.pro", "/cosmos"));
++    });
++  }
+ })();
+diff --git a/js/semicolon-video.js b/js/semicolon-video.js
+new file mode 100644
+index 0000000..21beeb0
+--- /dev/null
++++ b/js/semicolon-video.js
+@@ -0,0 +1,322 @@
++/* ===================================================================
++   semicolon-video.js — Playable interactive animated walkthrough player
++   Embedded into Semicolon About & Learn pages.
++   =================================================================== */
++
++(function () {
++  "use strict";
++
++  var mounts = document.querySelectorAll("[data-semicolon-video]");
++  if (!mounts.length) return;
++
++  var CHAPTERS = [
++    {
++      id: "why",
++      title: "01 · Why Semicolon Exists",
++      duration: 12,
++      caption: "Real programming means reading error messages and fixing broken code—not copying lines blindly. Every track teaches why code works and how to debug it.",
++      draw: function (ctx, w, h, t) {
++        ctx.fillStyle = "#0b1220";
++        ctx.fillRect(0, 0, w, h);
++
++        // Code editor card
++        ctx.fillStyle = "#111a2e";
++        ctx.strokeStyle = "#2b3b5c";
++        ctx.lineWidth = 2;
++        ctx.beginPath();
++        ctx.roundRect(40, 48, w * 0.44, h - 96, 12);
++        ctx.fill();
++        ctx.stroke();
++
++        ctx.fillStyle = "#94a3b8";
++        ctx.font = "600 13px monospace";
++        ctx.fillText("main.py", 58, 76);
++
++        ctx.fillStyle = "#e2e8f0";
++        ctx.font = "14px monospace";
++        ctx.fillText("score = input('Score: ')", 58, 114);
++
++        var fixed = t > 5.5;
++        ctx.fillStyle = fixed ? "#4ade80" : "#f87171";
++        ctx.fillText(fixed ? "print(int(score) + 10)" : "print(score + 10)  # TypeError!", 58, 146);
++
++        // Right card: Live output / explanation
++        ctx.fillStyle = "#111a2e";
++        ctx.strokeStyle = fixed ? "#22c55e" : "#ef4444";
++        ctx.beginPath();
++        ctx.roundRect(w * 0.52, 48, w * 0.43, h - 96, 12);
++        ctx.fill();
++        ctx.stroke();
++
++        ctx.fillStyle = fixed ? "#4ade80" : "#fca5a5";
++        ctx.font = "600 14px monospace";
++        ctx.fillText(fixed ? "✓ Output: 52" : "✗ TypeError: str + int", w * 0.52 + 20, 96);
++        ctx.fillStyle = "#cbd5e1";
++        ctx.font = "13px sans-serif";
++        ctx.fillText(
++          fixed ? "Converted string input with int()." : "input() always returns text!",
++          w * 0.52 + 20,
++          132
++        );
++
++        ctx.fillStyle = "#ffffff";
++        ctx.font = "700 16px sans-serif";
++        ctx.fillText("Semicolon · Learn by Fixing Real Errors", 40, 32);
++      }
++    },
++    {
++      id: "loops",
++      title: "02 · Variables & Loops in Motion",
++      duration: 12,
++      caption: "Variables are labelled boxes holding changing values, and loops repeat instructions step by step until a condition finishes.",
++      draw: function (ctx, w, h, t) {
++        ctx.fillStyle = "#0b1220";
++        ctx.fillRect(0, 0, w, h);
++
++        var step = Math.floor((t * 1.1) % 5) + 1;
++        ctx.fillStyle = "#ffffff";
++        ctx.font = "700 16px sans-serif";
++        ctx.fillText("Animated Loop Trace: for i in range(1, 6)", 40, 34);
++
++        // Variable boxes
++        var boxes = [
++          { label: "i (counter)", val: String(step), color: "#3b82f6" },
++          { label: "total", val: String((step * (step + 1)) / 2), color: "#10b981" },
++          { label: "status", val: step === 5 ? "'done'" : "'running'", color: "#f59e0b" }
++        ];
++
++        boxes.forEach(function (b, idx) {
++          var bx = 46 + idx * 240;
++          var by = 82;
++          ctx.fillStyle = "#152038";
++          ctx.strokeStyle = b.color;
++          ctx.lineWidth = 2;
++          ctx.beginPath();
++          ctx.roundRect(bx, by, 210, 128, 12);
++          ctx.fill();
++          ctx.stroke();
++
++          ctx.fillStyle = "#94a3b8";
++          ctx.font = "600 13px monospace";
++          ctx.fillText(b.label, bx + 18, by + 32);
++
++          ctx.fillStyle = "#ffffff";
++          ctx.font = "700 30px monospace";
++          ctx.fillText(b.val, bx + 18, by + 84);
++        });
++
++        // Progress bar at bottom
++        ctx.fillStyle = "#1e293b";
++        ctx.fillRect(46, 245, w - 92, 16);
++        ctx.fillStyle = "#3b82f6";
++        ctx.fillRect(46, 245, ((w - 92) * step) / 5, 16);
++      }
++    },
++    {
++      id: "ai",
++      title: "03 · ChatGPT-Style Ada & Beast Pipeline",
++      duration: 12,
++      caption: "Ask Semicolon AI anything in natural conversation—switch seamlessly between coding lessons, Beast astronomy knowledge, and full-stack architecture.",
++      draw: function (ctx, w, h, t) {
++        ctx.fillStyle = "#0b1220";
++        ctx.fillRect(0, 0, w, h);
++
++        ctx.fillStyle = "#ffffff";
++        ctx.font = "700 16px sans-serif";
++        ctx.fillText("Unified Semicolon AI + Beast Pipeline", 40, 34);
++
++        // User bubble
++        ctx.fillStyle = "#1d4ed8";
++        ctx.beginPath();
++        ctx.roundRect(w - 380, 62, 330, 58, 14);
++        ctx.fill();
++        ctx.fillStyle = "#ffffff";
++        ctx.font = "14px sans-serif";
++        ctx.fillText("Explain Saturn's rings in CSS Grid!", w - 360, 96);
++
++        // Pipeline nodes pulse
++        var pulse = Math.floor(t * 2) % 3;
++        var nodes = ["Semicolon Tutor", "Beast × Cosmos", "Full-Stack API"];
++        nodes.forEach(function (n, idx) {
++          var nx = 50 + idx * 240;
++          ctx.fillStyle = idx === pulse ? "#1d4ed8" : "#152038";
++          ctx.strokeStyle = "#3b82f6";
++          ctx.beginPath();
++          ctx.roundRect(nx, 145, 210, 42, 999);
++          ctx.fill();
++          ctx.stroke();
++          ctx.fillStyle = "#ffffff";
++          ctx.font = "600 13px sans-serif";
++          ctx.fillText(n, nx + 24, 171);
++        });
++
++        // AI response
++        ctx.fillStyle = "#152038";
++        ctx.strokeStyle = "#334155";
++        ctx.beginPath();
++        ctx.roundRect(50, 208, w - 100, 98, 14);
++        ctx.fill();
++        ctx.stroke();
++        ctx.fillStyle = "#38bdf8";
++        ctx.font = "700 13px monospace";
++        ctx.fillText("Semicolon AI:", 70, 236);
++        ctx.fillStyle = "#e2e8f0";
++        ctx.font = "14px monospace";
++        ctx.fillText(".saturn { display: grid; place-items: center; }", 70, 266);
++      }
++    },
++    {
++      id: "cosmos",
++      title: "04 · From Cosmos 3D Planets to Code",
++      duration: 12,
++      caption: "Pilot your spacecraft in Cosmos 3D Explorer, scan any planet, and jump straight into Semicolon AI to learn the code behind it.",
++      draw: function (ctx, w, h, t) {
++        ctx.fillStyle = "#080612";
++        ctx.fillRect(0, 0, w, h);
++
++        // Planet on left
++        ctx.fillStyle = "#e8c47a";
++        ctx.beginPath();
++        ctx.arc(170, 175, 48, 0, Math.PI * 2);
++        ctx.fill();
++        ctx.strokeStyle = "rgba(232, 196, 122, 0.65)";
++        ctx.lineWidth = 4;
++        ctx.beginPath();
++        ctx.ellipse(170, 175, 92, 26, -0.22, 0, Math.PI * 2);
++        ctx.stroke();
++
++        // Data beam
++        var px = 270 + ((t * 110) % 180);
++        ctx.fillStyle = "#38bdf8";
++        ctx.beginPath();
++        ctx.arc(px, 175, 6, 0, Math.PI * 2);
++        ctx.fill();
++
++        // Semicolon terminal on right
++        ctx.fillStyle = "#111a2e";
++        ctx.strokeStyle = "#3b82f6";
++        ctx.lineWidth = 2;
++        ctx.beginPath();
++        ctx.roundRect(470, 92, 280, 166, 12);
++        ctx.fill();
++        ctx.stroke();
++
++        ctx.fillStyle = "#4ade80";
++        ctx.font = "600 13px monospace";
++        ctx.fillText("?planet=Saturn", 492, 128);
++        ctx.fillStyle = "#e2e8f0";
++        ctx.fillText("-> CSS Box Model & Grid", 492, 158);
++        ctx.fillText("-> 274 moons = array[]", 492, 188);
++
++        ctx.fillStyle = "#ffffff";
++        ctx.font = "700 16px sans-serif";
++        ctx.fillText("Cosmos 3D + Semicolon Unified Learning", 40, 34);
++      }
++    }
++  ];
++
++  mounts.forEach(function (root) {
++    var activeIdx = 0;
++    var playing = false;
++    var elapsed = 0;
++    var lastTs = 0;
++    var raf = 0;
++
++    root.innerHTML =
++      '<div class="semicolon-video-card">' +
++        '<div class="sv-stage">' +
++          '<canvas class="sv-canvas" width="800" height="340" aria-label="Semicolon interactive walkthrough video"></canvas>' +
++          '<button type="button" class="sv-overlay-btn" aria-label="Play walkthrough video">▶ Watch Interactive Walkthrough</button>' +
++        '</div>' +
++        '<div class="sv-caption" data-sv-caption></div>' +
++        '<div class="sv-controls">' +
++          '<button type="button" class="btn btn--primary btn--sm sv-play-btn">▶ Play</button>' +
++          '<input type="range" class="sv-scrubber" min="0" max="12" step="0.1" value="0" aria-label="Video timeline">' +
++          '<span class="sv-time" data-sv-time>00:00 / 00:12</span>' +
++          '<a class="btn btn--ghost btn--sm" href="ada.html">Try in AI Chat →</a>' +
++        '</div>' +
++        '<div class="sv-chapters" data-sv-chapters></div>' +
++      '</div>';
++
++    var canvas = root.querySelector(".sv-canvas");
++    var ctx = canvas.getContext("2d");
++    var overlayBtn = root.querySelector(".sv-overlay-btn");
++    var playBtn = root.querySelector(".sv-play-btn");
++    var scrubber = root.querySelector(".sv-scrubber");
++    var timeEl = root.querySelector("[data-sv-time]");
++    var captionEl = root.querySelector("[data-sv-caption]");
++    var chaptersEl = root.querySelector("[data-sv-chapters]");
++
++    function renderChapterButtons() {
++      chaptersEl.innerHTML = "";
++      CHAPTERS.forEach(function (ch, idx) {
++        var b = document.createElement("button");
++        b.type = "button";
++        b.className = "sv-ch-btn" + (idx === activeIdx ? " is-active" : "");
++        b.textContent = ch.title;
++        b.addEventListener("click", function () {
++          activeIdx = idx;
++          elapsed = 0;
++          syncUI();
++          drawFrame();
++        });
++        chaptersEl.appendChild(b);
++      });
++    }
++
++    function fmt(sec) {
++      var s = Math.floor(sec);
++      return "00:" + (s < 10 ? "0" + s : String(s));
++    }
++
++    function syncUI() {
++      var ch = CHAPTERS[activeIdx];
++      scrubber.max = String(ch.duration);
++      scrubber.value = String(elapsed.toFixed(1));
++      timeEl.textContent = fmt(elapsed) + " / " + fmt(ch.duration);
++      captionEl.textContent = ch.caption;
++      playBtn.textContent = playing ? "⏸ Pause" : "▶ Play";
++      overlayBtn.style.display = playing ? "none" : "inline-flex";
++      renderChapterButtons();
++    }
++
++    function drawFrame() {
++      CHAPTERS[activeIdx].draw(ctx, canvas.width, canvas.height, elapsed);
++    }
++
++    function loop(ts) {
++      if (!playing) return;
++      if (!lastTs) lastTs = ts;
++      var dt = Math.min((ts - lastTs) / 1000, 0.1);
++      lastTs = ts;
++      elapsed += dt;
++      if (elapsed >= CHAPTERS[activeIdx].duration) {
++        activeIdx = (activeIdx + 1) % CHAPTERS.length;
++        elapsed = 0;
++      }
++      scrubber.value = String(elapsed.toFixed(1));
++      timeEl.textContent = fmt(elapsed) + " / " + fmt(CHAPTERS[activeIdx].duration);
++      drawFrame();
++      raf = requestAnimationFrame(loop);
++    }
++
++    function togglePlay() {
++      playing = !playing;
++      lastTs = 0;
++      syncUI();
++      if (playing) raf = requestAnimationFrame(loop);
++      else cancelAnimationFrame(raf);
++    }
++
++    playBtn.addEventListener("click", togglePlay);
++    overlayBtn.addEventListener("click", togglePlay);
++    scrubber.addEventListener("input", function () {
++      elapsed = parseFloat(scrubber.value) || 0;
++      timeEl.textContent = fmt(elapsed) + " / " + fmt(CHAPTERS[activeIdx].duration);
++      drawFrame();
++    });
++
++    syncUI();
++    drawFrame();
++  });
++})();
+diff --git a/pages/about.html b/pages/about.html
+index 4abc06d..76476d3 100644
+--- a/pages/about.html
++++ b/pages/about.html
+@@ -6,6 +6,7 @@
+   <title>About — Semicolon</title>
+   <meta name="description" content="Why Semicolon exists, what it believes about learning to code, and how the site itself was built.">
+   <link rel="stylesheet" href="../css/style.css?v=20260823a">
++  <link rel="stylesheet" href="../css/ada-chatgpt.css?v=20261130a">
+   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%231d4ed8'/><text x='16' y='23' font-size='22' font-family='monospace' fill='white' text-anchor='middle'>;</text></svg>">
+ </head>
+ <body>
+@@ -18,7 +19,8 @@
+     <ul class="nav-menu" id="navMenu">
+       <li><a class="nav-link" href="../index.html">Home</a></li>
+       <li class="has-dropdown">
+-        <a class="nav-link" href="learn.html">Learn
++        <a class="nav-link" href="learn.html">
++          Learn
+           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+         </a>
+         <ul class="dropdown">
+@@ -32,7 +34,8 @@
+       <li><a class="nav-link" href="concepts.html">Concepts</a></li>
+       <li><a class="nav-link" href="playground.html">Practice</a></li>
+       <li><a class="nav-link" href="projects.html">Projects</a></li>
+-      <li><a class="nav-link" href="ada.html">Ada</a></li>
++      <li><a class="nav-link" href="student-hub.html">My Learning</a></li>
++      <li><a class="nav-link" href="ada.html">Ada AI</a></li>
+       <li><a class="nav-link" href="blog.html">Blog</a></li>
+       <li><a class="nav-link" href="about.html">About</a></li>
+       <li><a class="nav-link" href="contact.html">Contact</a></li>
+@@ -100,6 +103,15 @@
+           </p>
+         </div>
+       </div>
++
++      <div style="margin-top:3rem">
++        <span class="eyebrow">Interactive Video Guide</span>
++        <h2>See how Semicolon &amp; Cosmos work in 2 minutes</h2>
++        <p style="color:var(--text-muted);max-width:62ch;margin-top:.4rem">
++          Watch how debugging works, how loops run step-by-step, and how our ChatGPT-style AI connects directly to the 3D Cosmos planet explorer.
++        </p>
++        <div data-semicolon-video></div>
++      </div>
+     </div>
+   </section>
+ 
+@@ -368,6 +380,7 @@
+ <script src="../js/data.js"></script>
+ <script src="../components/ui.js"></script>
+ <script src="../js/main.js"></script>
++<script src="../js/semicolon-video.js"></script>
+ <script src="../js/helper.js"></script>
+ </body>
+ </html>
+diff --git a/pages/ada.html b/pages/ada.html
+index 535587f..52474d7 100644
+--- a/pages/ada.html
++++ b/pages/ada.html
+@@ -3,71 +3,11 @@
+ <head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1">
+-  <title>Ada — Semicolon</title>
+-  <meta name="description" content="Ask Ada, Semicolon's coding tutor, when you're stuck. Watch live screen walkthroughs and learn step-by-step.">
+-  <link rel="stylesheet" href="../css/style.css?v=20260818a">
+-  <link rel="stylesheet" href="../css/screen-studio.css">
++  <title>Semicolon AI — ChatGPT &amp; Beast Pipeline</title>
++  <meta name="description" content="Conversational AI chatbot uniting Semicolon coding pipelines and Beast Cosmos knowledge in a ChatGPT-style interface.">
++  <link rel="stylesheet" href="../css/style.css?v=20260823a">
++  <link rel="stylesheet" href="../css/ada-chatgpt.css?v=20261130a">
+   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%231d4ed8'/><text x='16' y='23' font-size='22' font-family='monospace' fill='white' text-anchor='middle'>;</text></svg>">
+-  <style>
+-    /* Mobile Chat Form & Textarea Fix */
+-    .ada-form {
+-      display: flex;
+-      gap: 0.65rem;
+-      align-items: flex-end;
+-      width: 100%;
+-    }
+-    .ada-form textarea,
+-    #adaInput {
+-      flex: 1 1 auto;
+-      min-width: 0;
+-      width: 100%;
+-      resize: vertical;
+-      font-family: inherit;
+-      padding: 0.75rem 0.9rem;
+-      border-radius: 8px;
+-      border: 1px solid var(--color-border, #cbd5e1);
+-      background: var(--color-surface, #ffffff);
+-      color: var(--color-text, #0f172a);
+-    }
+-    [data-theme="dark"] #adaInput {
+-      background: #1e293b;
+-      color: #f8fafc;
+-      border-color: #334155;
+-    }
+-    .ada-prompt-chips {
+-      display: flex;
+-      flex-wrap: wrap;
+-      gap: 0.45rem;
+-      margin-bottom: 0.9rem;
+-      padding: 0.25rem 0;
+-    }
+-    .ada-chip {
+-      background: rgba(29, 78, 216, 0.08);
+-      border: 1px solid rgba(29, 78, 216, 0.22);
+-      color: var(--color-primary, #1d4ed8);
+-      padding: 0.35rem 0.7rem;
+-      border-radius: 999px;
+-      font-size: 0.78rem;
+-      font-weight: 500;
+-      cursor: pointer;
+-      transition: all 0.15s ease;
+-      white-space: nowrap;
+-    }
+-    [data-theme="dark"] .ada-chip {
+-      background: rgba(56, 189, 248, 0.1);
+-      border-color: rgba(56, 189, 248, 0.25);
+-      color: #38bdf8;
+-    }
+-    .ada-chip:hover {
+-      background: var(--color-primary, #1d4ed8);
+-      color: white;
+-      transform: translateY(-1px);
+-    }
+-    .ada-bubble-studio-wrap {
+-      margin-top: 0.85rem;
+-      width: 100%;
+-    }
+-  </style>
+ </head>
+ <body>
+ 
+@@ -90,117 +30,74 @@
+           <li><a href="learn.html?cat=Projects">Projects <small>Build and ship something real</small></a></li>
+         </ul>
+       </li>
++      <li><a class="nav-link" href="concepts.html">Concepts</a></li>
+       <li><a class="nav-link" href="playground.html">Practice</a></li>
+-      <li><a class="nav-link" href="ada.html">Ada</a></li>
++      <li><a class="nav-link" href="projects.html">Projects</a></li>
++      <li><a class="nav-link" href="student-hub.html">My Learning</a></li>
++      <li><a class="nav-link" href="ada.html" aria-current="page">Ada AI</a></li>
+       <li><a class="nav-link" href="blog.html">Blog</a></li>
+       <li><a class="nav-link" href="about.html">About</a></li>
+       <li><a class="nav-link" href="contact.html">Contact</a></li>
+     </ul>
+     <div class="nav-actions">
+-      <a class="btn btn--primary btn--sm nav-cta" href="learn.html">Start learning</a>
++      <a class="btn btn--primary btn--sm nav-cta" href="https://cosmos.punah.pro/explore-3d.html">Cosmos 3D</a>
+       <button class="icon-btn" type="button" data-theme-toggle aria-pressed="false"></button>
+       <button class="icon-btn nav-toggle" type="button" aria-expanded="false" aria-controls="navMenu" aria-label="Open menu"></button>
+     </div>
+   </nav>
+ </header>
+ 
+-<main id="main">
++<main id="main" class="chatgpt-shell">
++  <!-- Left Sidebar: Chat History & Quick Bridges -->
++  <aside class="chatgpt-sidebar" id="chatgptSidebar" aria-label="Chat history">
++    <button type="button" class="chatgpt-new-btn" id="newChatBtn">+ New chat</button>
++    <div class="chatgpt-sidebar-label">Recent Conversations</div>
++    <div class="chatgpt-thread-list" id="threadList"></div>
+ 
+-  <section class="page-header">
+-    <div class="container">
+-      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a> / Ada</nav>
+-      <span class="eyebrow">Ada · AI Tutor &amp; Live Screen Studio</span>
+-      <h1>Ask Ada anything</h1>
+-      <p class="lede">
+-        Ada explains ideas and demonstrates code step-by-step with interactive screen walkthroughs.
+-        Ask her to explain a concept, demonstrate a lesson, or fix an error message!
+-      </p>
++    <div class="chatgpt-sidebar-footer">
++      <span>Connected Pipelines</span>
++      <a href="https://cosmos.punah.pro/explore-3d.html">🚀 Launch Cosmos 3D Explorer</a>
++      <a href="learn.html">📚 Semicolon Tracks &amp; Video</a>
+     </div>
+-  </section>
++  </aside>
+ 
+-  <section class="section">
+-    <div class="container" style="max-width:860px">
++  <!-- Main ChatGPT Workspace -->
++  <section class="chatgpt-main" aria-label="Conversational AI workspace">
++    <div class="chatgpt-topbar">
++      <div class="chatgpt-pipelines" role="tablist" aria-label="AI Pipeline Selector">
++        <button type="button" class="sidebar-mobile-btn" id="mobileSidebarBtn">☰ Chats</button>
++        <button type="button" class="pipeline-tab is-active" data-pipeline="semicolon-ada">Semicolon Tutor (Ada)</button>
++        <button type="button" class="pipeline-tab" data-pipeline="beast-cosmos">Beast × Cosmos Bridge</button>
++        <button type="button" class="pipeline-tab" data-pipeline="fullstack-pipeline">Full-Stack Pipeline</button>
++      </div>
++      <div class="chatgpt-status" id="chatgptStatus">Connecting pipeline…</div>
++    </div>
+ 
+-      <div class="card" id="adaCard">
+-        <div id="adaLog" class="ada-log" aria-live="polite">
+-          <div class="ada-bubble ada-bubble--bot">
+-            Hey! I'm Ada, your coding tutor. You can ask me to explain any coding concept, walk you through a lesson, or demonstrate how code runs line-by-line on my simulated screen!
+-          </div>
+-        </div>
++    <div class="chatgpt-feed" id="chatgptFeed" aria-live="polite"></div>
+ 
+-        <!-- Quick Interactive Demo Prompts -->
+-        <div class="ada-prompt-chips" id="adaPromptChips">
+-          <button type="button" class="ada-chip" data-prompt="Explain how for-loops work and show me on your screen">🎬 For-loops Screen Demo</button>
+-          <button type="button" class="ada-chip" data-prompt="Show me how to reverse a list in Python on screen">🎬 Reverse a List Demo</button>
+-          <button type="button" class="ada-chip" data-prompt="Explain functions with a live screen walkthrough">🎬 Functions Walkthrough</button>
+-          <button type="button" class="ada-chip" data-prompt="Show me how to build an HTML card with CSS">🎬 HTML &amp; CSS Card</button>
+-          <button type="button" class="ada-chip" data-prompt="What is a variable? Explain with screen execution">🎬 Variables in Python</button>
++    <div class="chatgpt-composer-wrap">
++      <form class="chatgpt-composer" id="chatgptForm">
++        <label class="sr-only" for="chatgptInput">Message Semicolon AI</label>
++        <textarea id="chatgptInput" rows="1" placeholder="Message Semicolon AI — ask a coding question, paste an error, or explore Cosmos planets..." required></textarea>
++        <div class="composer-actions">
++          <button type="button" class="btn btn--ghost btn--sm" id="chatgptRegen" hidden>Regenerate</button>
++          <button type="button" class="btn btn--ghost btn--sm" id="chatgptStop" hidden>Stop</button>
++          <button type="submit" class="btn btn--primary btn--sm" id="chatgptSend">Send</button>
+         </div>
+-
+-        <form id="adaForm" class="ada-form" novalidate>
+-          <label for="adaInput" style="display:none">Your message</label>
+-          <textarea id="adaInput" name="message" rows="2" required
+-                    placeholder="Ask Ada to explain, demonstrate, or troubleshoot code... (Enter to send)"></textarea>
+-          <button class="btn btn--primary" type="submit" id="adaSend">Send</button>
+-        </form>
++      </form>
++      <div class="chatgpt-hint">
++        <span>Enter to send · Shift+Enter for newline</span>
++        <span>Unified Ada &amp; Beast Backend Pipeline</span>
+       </div>
+-
+-      <p class="field-hint" style="margin-top:.8rem">
+-        Ada connects to your local Ollama model (<code>ada-tutor</code>). When offline, Ada's built-in Screen Demonstration Studio continues working seamlessly for all curriculum lessons!
+-      </p>
+     </div>
+   </section>
+-
+ </main>
+ 
+-<footer class="site-footer">
+-  <div class="container">
+-    <div class="footer-grid">
+-      <div class="footer-brand">
+-        <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">;</span> Semicolon</a>
+-        <p>A free, plain-English introduction to programming. Built with HTML, CSS and JavaScript.</p>
+-      </div>
+-
+-      <div class="footer-col">
+-        <h4>Learn</h4>
+-        <ul>
+-          <li><a href="learn.html?cat=Python">Python</a></li>
+-          <li><a href="learn.html?cat=Web">Web development</a></li>
+-          <li><a href="learn.html?cat=Tools">Tools &amp; Git</a></li>
+-          <li><a href="learn.html?cat=Projects">Projects</a></li>
+-        </ul>
+-      </div>
+-
+-      <div class="footer-col">
+-        <h4>Site</h4>
+-        <ul>
+-          <li><a href="about.html">About</a></li>
+-          <li><a href="blog.html">Blog</a></li>
+-          <li><a href="contact.html">Contact</a></li>
+-          <li><a href="learn.html">All tracks</a></li>
+-        </ul>
+-      </div>
+-    </div>
+-
+-    <div class="footer-bottom">
+-      <span>&copy; <span class="js-year"></span> Semicolon. All rights reserved.</span>
+-    </div>
+-    <div class="creator-signature">
+-      <p class="creator-line">
+-        <span class="creator-label">Made with passion by</span>
+-        <span class="creator-name">Anshuman Srivastava</span>
+-      </p>
+-    </div>
+-  </div>
+-</footer>
+-
+ <script src="../js/config.js"></script>
+ <script src="../js/data.js"></script>
+ <script src="../components/ui.js"></script>
+-<script src="../js/screen-studio.js"></script>
+-<script src="../js/lesson-demos.js"></script>
+ <script src="../js/main.js"></script>
+-<script src="../js/ada.js"></script>
+-<script src="../js/helper.js"></script>
++<script src="../js/ada-api.js"></script>
++<script src="../js/ada-chatgpt.js"></script>
+ </body>
+ </html>
+diff --git a/pages/blog.html b/pages/blog.html
+index 7788982..1e8e6f4 100644
+--- a/pages/blog.html
++++ b/pages/blog.html
+@@ -18,7 +18,8 @@
+     <ul class="nav-menu" id="navMenu">
+       <li><a class="nav-link" href="../index.html">Home</a></li>
+       <li class="has-dropdown">
+-        <a class="nav-link" href="learn.html">Learn
++        <a class="nav-link" href="learn.html">
++          Learn
+           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+         </a>
+         <ul class="dropdown">
+@@ -32,7 +33,8 @@
+       <li><a class="nav-link" href="concepts.html">Concepts</a></li>
+       <li><a class="nav-link" href="playground.html">Practice</a></li>
+       <li><a class="nav-link" href="projects.html">Projects</a></li>
+-      <li><a class="nav-link" href="ada.html">Ada</a></li>
++      <li><a class="nav-link" href="student-hub.html">My Learning</a></li>
++      <li><a class="nav-link" href="ada.html">Ada AI</a></li>
+       <li><a class="nav-link" href="blog.html">Blog</a></li>
+       <li><a class="nav-link" href="about.html">About</a></li>
+       <li><a class="nav-link" href="contact.html">Contact</a></li>
+diff --git a/pages/concepts.html b/pages/concepts.html
+index 2a06a38..eab6476 100644
+--- a/pages/concepts.html
++++ b/pages/concepts.html
+@@ -20,7 +20,8 @@
+     <ul class="nav-menu" id="navMenu">
+       <li><a class="nav-link" href="../index.html">Home</a></li>
+       <li class="has-dropdown">
+-        <a class="nav-link" href="learn.html">Learn
++        <a class="nav-link" href="learn.html">
++          Learn
+           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+         </a>
+         <ul class="dropdown">
+@@ -34,7 +35,8 @@
+       <li><a class="nav-link" href="concepts.html">Concepts</a></li>
+       <li><a class="nav-link" href="playground.html">Practice</a></li>
+       <li><a class="nav-link" href="projects.html">Projects</a></li>
+-      <li><a class="nav-link" href="ada.html">Ada</a></li>
++      <li><a class="nav-link" href="student-hub.html">My Learning</a></li>
++      <li><a class="nav-link" href="ada.html">Ada AI</a></li>
+       <li><a class="nav-link" href="blog.html">Blog</a></li>
+       <li><a class="nav-link" href="about.html">About</a></li>
+       <li><a class="nav-link" href="contact.html">Contact</a></li>
+diff --git a/pages/contact.html b/pages/contact.html
+index 2d05faf..988c07c 100644
+--- a/pages/contact.html
++++ b/pages/contact.html
+@@ -18,7 +18,8 @@
+     <ul class="nav-menu" id="navMenu">
+       <li><a class="nav-link" href="../index.html">Home</a></li>
+       <li class="has-dropdown">
+-        <a class="nav-link" href="learn.html">Learn
++        <a class="nav-link" href="learn.html">
++          Learn
+           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+         </a>
+         <ul class="dropdown">
+@@ -32,7 +33,8 @@
+       <li><a class="nav-link" href="concepts.html">Concepts</a></li>
+       <li><a class="nav-link" href="playground.html">Practice</a></li>
+       <li><a class="nav-link" href="projects.html">Projects</a></li>
+-      <li><a class="nav-link" href="ada.html">Ada</a></li>
++      <li><a class="nav-link" href="student-hub.html">My Learning</a></li>
++      <li><a class="nav-link" href="ada.html">Ada AI</a></li>
+       <li><a class="nav-link" href="blog.html">Blog</a></li>
+       <li><a class="nav-link" href="about.html">About</a></li>
+       <li><a class="nav-link" href="contact.html">Contact</a></li>
+diff --git a/pages/learn.html b/pages/learn.html
+index 4ded173..a98668c 100644
+--- a/pages/learn.html
++++ b/pages/learn.html
+@@ -6,6 +6,7 @@
+   <title>Learning Tracks — Semicolon</title>
+   <meta name="description" content="Ten free learning tracks covering Python, web development, Git, debugging, shipping a project, and a Caesar-cipher explainer. Filter by topic, level or length.">
+   <link rel="stylesheet" href="../css/style.css?v=20260823a">
++  <link rel="stylesheet" href="../css/ada-chatgpt.css?v=20261130a">
+   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%231d4ed8'/><text x='16' y='23' font-size='22' font-family='monospace' fill='white' text-anchor='middle'>;</text></svg>">
+ </head>
+ <body>
+@@ -18,7 +19,8 @@
+     <ul class="nav-menu" id="navMenu">
+       <li><a class="nav-link" href="../index.html">Home</a></li>
+       <li class="has-dropdown">
+-        <a class="nav-link" href="learn.html">Learn
++        <a class="nav-link" href="learn.html">
++          Learn
+           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+         </a>
+         <ul class="dropdown">
+@@ -32,7 +34,8 @@
+       <li><a class="nav-link" href="concepts.html">Concepts</a></li>
+       <li><a class="nav-link" href="playground.html">Practice</a></li>
+       <li><a class="nav-link" href="projects.html">Projects</a></li>
+-      <li><a class="nav-link" href="ada.html">Ada</a></li>
++      <li><a class="nav-link" href="student-hub.html">My Learning</a></li>
++      <li><a class="nav-link" href="ada.html">Ada AI</a></li>
+       <li><a class="nav-link" href="blog.html">Blog</a></li>
+       <li><a class="nav-link" href="about.html">About</a></li>
+       <li><a class="nav-link" href="contact.html">Contact</a></li>
+@@ -56,11 +59,20 @@
+         Every track is free, self-contained, and ends with something that runs.
+         Start anywhere — the beginner ones assume nothing at all.
+       </p>
++      <div class="btn-row" style="margin-top:1.1rem">
++        <a class="btn btn--primary" href="ada.html">Open Semicolon AI Chat</a>
++        <a class="btn btn--ghost" href="https://cosmos.punah.pro/explore-3d.html">Try Cosmos 3D Explorer</a>
++      </div>
+     </div>
+   </section>
+ 
+   <section class="section">
+     <div class="container">
++      <div class="section-head" style="margin-bottom:1rem">
++        <span class="eyebrow">Video Overview</span>
++        <h2>Before you start: a quick visual tour</h2>
++      </div>
++      <div data-semicolon-video></div>
+ 
+       <div class="toolbar">
+         <div class="search-field">
+@@ -200,6 +212,7 @@
+ <script src="../components/ui.js"></script>
+ <script src="../js/main.js"></script>
+ <script src="../js/learn.js"></script>
++<script src="../js/semicolon-video.js"></script>
+ <script src="../js/helper.js"></script>
+ </body>
+ </html>
+diff --git a/pages/lesson.html b/pages/lesson.html
+index 4c5ecec..d2342b7 100644
+--- a/pages/lesson.html
++++ b/pages/lesson.html
+@@ -19,7 +19,8 @@
+     <ul class="nav-menu" id="navMenu">
+       <li><a class="nav-link" href="../index.html">Home</a></li>
+       <li class="has-dropdown">
+-        <a class="nav-link" href="learn.html">Learn
++        <a class="nav-link" href="learn.html">
++          Learn
+           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+         </a>
+         <ul class="dropdown">
+@@ -30,8 +31,11 @@
+           <li><a href="learn.html?cat=Projects">Projects <small>Build and ship something real</small></a></li>
+         </ul>
+       </li>
++      <li><a class="nav-link" href="concepts.html">Concepts</a></li>
+       <li><a class="nav-link" href="playground.html">Practice</a></li>
+-      <li><a class="nav-link" href="ada.html">Ada</a></li>
++      <li><a class="nav-link" href="projects.html">Projects</a></li>
++      <li><a class="nav-link" href="student-hub.html">My Learning</a></li>
++      <li><a class="nav-link" href="ada.html">Ada AI</a></li>
+       <li><a class="nav-link" href="blog.html">Blog</a></li>
+       <li><a class="nav-link" href="about.html">About</a></li>
+       <li><a class="nav-link" href="contact.html">Contact</a></li>
+diff --git a/pages/playground.html b/pages/playground.html
+index 5f7d151..2e5dd62 100644
+--- a/pages/playground.html
++++ b/pages/playground.html
+@@ -16,7 +16,8 @@
+     <ul class="nav-menu" id="navMenu">
+       <li><a class="nav-link" href="../index.html">Home</a></li>
+       <li class="has-dropdown">
+-        <a class="nav-link" href="learn.html">Learn
++        <a class="nav-link" href="learn.html">
++          Learn
+           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+         </a>
+         <ul class="dropdown">
+@@ -28,9 +29,10 @@
+         </ul>
+       </li>
+       <li><a class="nav-link" href="concepts.html">Concepts</a></li>
+-      <li><a class="nav-link" href="playground.html" aria-current="page">Practice</a></li>
++      <li><a class="nav-link" href="playground.html">Practice</a></li>
+       <li><a class="nav-link" href="projects.html">Projects</a></li>
+-      <li><a class="nav-link" href="ada.html">Ada</a></li>
++      <li><a class="nav-link" href="student-hub.html">My Learning</a></li>
++      <li><a class="nav-link" href="ada.html">Ada AI</a></li>
+       <li><a class="nav-link" href="blog.html">Blog</a></li>
+       <li><a class="nav-link" href="about.html">About</a></li>
+       <li><a class="nav-link" href="contact.html">Contact</a></li>
+diff --git a/pages/post.html b/pages/post.html
+index ae24f47..e8ed6e6 100644
+--- a/pages/post.html
++++ b/pages/post.html
+@@ -18,7 +18,8 @@
+     <ul class="nav-menu" id="navMenu">
+       <li><a class="nav-link" href="../index.html">Home</a></li>
+       <li class="has-dropdown">
+-        <a class="nav-link" href="learn.html">Learn
++        <a class="nav-link" href="learn.html">
++          Learn
+           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+         </a>
+         <ul class="dropdown">
+@@ -32,7 +33,8 @@
+       <li><a class="nav-link" href="concepts.html">Concepts</a></li>
+       <li><a class="nav-link" href="playground.html">Practice</a></li>
+       <li><a class="nav-link" href="projects.html">Projects</a></li>
+-      <li><a class="nav-link" href="ada.html">Ada</a></li>
++      <li><a class="nav-link" href="student-hub.html">My Learning</a></li>
++      <li><a class="nav-link" href="ada.html">Ada AI</a></li>
+       <li><a class="nav-link" href="blog.html">Blog</a></li>
+       <li><a class="nav-link" href="about.html">About</a></li>
+       <li><a class="nav-link" href="contact.html">Contact</a></li>
+diff --git a/pages/projects.html b/pages/projects.html
+index f367cd4..aaef87e 100644
+--- a/pages/projects.html
++++ b/pages/projects.html
+@@ -16,7 +16,8 @@
+     <ul class="nav-menu" id="navMenu">
+       <li><a class="nav-link" href="../index.html">Home</a></li>
+       <li class="has-dropdown">
+-        <a class="nav-link" href="learn.html">Learn
++        <a class="nav-link" href="learn.html">
++          Learn
+           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+         </a>
+         <ul class="dropdown">
+@@ -29,10 +30,12 @@
+       </li>
+       <li><a class="nav-link" href="concepts.html">Concepts</a></li>
+       <li><a class="nav-link" href="playground.html">Practice</a></li>
+-      <li><a class="nav-link" href="projects.html" aria-current="page">Projects</a></li>
+-      <li><a class="nav-link" href="ada.html">Ada</a></li>
++      <li><a class="nav-link" href="projects.html">Projects</a></li>
++      <li><a class="nav-link" href="student-hub.html">My Learning</a></li>
++      <li><a class="nav-link" href="ada.html">Ada AI</a></li>
+       <li><a class="nav-link" href="blog.html">Blog</a></li>
+       <li><a class="nav-link" href="about.html">About</a></li>
++      <li><a class="nav-link" href="contact.html">Contact</a></li>
+     </ul>
+     <div class="nav-actions">
+       <a class="btn btn--primary btn--sm nav-cta" href="ada.html">Ask Ada</a>

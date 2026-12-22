@@ -1,0 +1,394 @@
+/* ===================================================================
+   explore-3d.css — Cosmos 3D Character Space Explorer Game
+   Matches Cosmos celestial aesthetic (#050308, #e8c47a, #c4a1ff)
+   =================================================================== */
+
+body.explore-body {
+  overflow: hidden;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.explore-stage {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  overflow: hidden;
+  background: radial-gradient(circle at center, #10091c 0%, #050308 75%);
+}
+
+#exploreCanvasWrap {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+}
+
+#exploreCanvasWrap:active {
+  cursor: grabbing;
+}
+
+/* Top-left Mission HUD */
+.hud-mission {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  z-index: 15;
+  background: rgba(16, 11, 24, 0.88);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 14px 18px;
+  max-width: 310px;
+  box-shadow: var(--shadow);
+}
+
+.hud-kicker {
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 600;
+}
+
+.hud-title {
+  margin: 4px 0 6px;
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  line-height: 1.1;
+  color: var(--text);
+}
+
+.hud-progress-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 0.85rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.hud-progress-bar {
+  margin-top: 8px;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.hud-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--grad-cosmic);
+  transition: width 0.35s var(--ease);
+}
+
+.hud-controls-hint {
+  margin-top: 10px;
+  font-size: 0.78rem;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.hud-controls-hint kbd {
+  display: inline-block;
+  padding: 1px 6px;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.74rem;
+}
+
+/* Right Planet Scanner & Semicolon Parallel Panel */
+.scanner-panel {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 16;
+  width: min(370px, calc(100vw - 32px));
+  max-height: calc(100vh - 180px);
+  overflow-y: auto;
+  background: rgba(16, 11, 24, 0.92);
+  border: 1px solid var(--line-bright);
+  border-radius: 18px;
+  padding: 18px;
+  box-shadow: var(--shadow);
+  transition: transform 0.25s var(--ease), opacity 0.25s var(--ease);
+}
+
+.scanner-panel.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(16px);
+}
+
+.scanner-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.scanner-badge {
+  font-size: 0.74rem;
+  color: var(--gold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+.scanner-name {
+  margin: 2px 0 4px;
+  font-family: var(--font-display);
+  font-size: 1.85rem;
+  line-height: 1.05;
+}
+
+.scanner-close {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid var(--line);
+  color: var(--text);
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+.scanner-fact {
+  font-size: 0.88rem;
+  color: var(--muted);
+  margin: 8px 0 12px;
+  line-height: 1.5;
+}
+
+.scanner-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.scanner-stat {
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.scanner-stat span {
+  display: block;
+  font-size: 0.7rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.scanner-stat strong {
+  display: block;
+  font-size: 0.84rem;
+  color: var(--text);
+  margin-top: 2px;
+  font-variant-numeric: tabular-nums;
+}
+
+.semicolon-bridge-box {
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+  margin-top: 4px;
+}
+
+.semicolon-bridge-title {
+  font-size: 0.75rem;
+  color: var(--purple);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 700;
+}
+
+.semicolon-bridge-concept {
+  margin: 4px 0 6px;
+  font-size: 1.02rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.semicolon-bridge-summary {
+  font-size: 0.85rem;
+  color: var(--muted);
+  line-height: 1.5;
+  margin: 0 0 10px;
+}
+
+.semicolon-code-preview {
+  background: #09060f;
+  border: 1px solid rgba(196, 161, 255, 0.25);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.76rem;
+  line-height: 1.45;
+  color: #e6dcff;
+  overflow-x: auto;
+  margin: 0 0 12px;
+  white-space: pre;
+}
+
+.scanner-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.scanner-actions .btn {
+  padding: 9px 14px;
+  font-size: 0.82rem;
+}
+
+/* Bottom Collapsible Quick-Warp & Flight Dock */
+.explore-dock-wrap {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 18;
+  width: min(940px, calc(100vw - 24px));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.dock-toggle-btn {
+  background: rgba(16, 11, 24, 0.9);
+  border: 1px solid var(--line);
+  color: var(--text);
+  font-size: 0.75rem;
+  padding: 4px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.explore-dock {
+  width: 100%;
+  background: rgba(16, 11, 24, 0.92);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  box-shadow: var(--shadow);
+  transition: transform 0.25s var(--ease), opacity 0.25s var(--ease);
+}
+
+.explore-dock.is-collapsed {
+  display: none;
+}
+
+.warp-strip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+}
+
+.warp-btn {
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--muted);
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.warp-btn:hover {
+  color: var(--text);
+  border-color: var(--line-bright);
+}
+
+.warp-btn.is-discovered {
+  border-color: rgba(126, 184, 255, 0.45);
+  color: var(--text);
+}
+
+.warp-btn.is-active {
+  background: rgba(232, 196, 122, 0.2);
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.flight-pad {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.pad-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text);
+  font-size: 0.86rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+}
+
+.pad-btn:active {
+  background: rgba(232, 196, 122, 0.25);
+  border-color: var(--gold);
+}
+
+@media (max-width: 760px) {
+  .hud-mission {
+    top: 10px;
+    left: 10px;
+    max-width: 220px;
+    padding: 8px 12px;
+  }
+  .hud-title {
+    font-size: 1.2rem;
+  }
+  .hud-controls-hint {
+    display: none;
+  }
+  .scanner-panel {
+    top: auto;
+    bottom: 168px;
+    right: 10px;
+    left: 10px;
+    width: auto;
+    max-height: 36vh;
+    padding: 12px 14px;
+  }
+  .explore-dock-wrap {
+    bottom: 10px;
+    width: calc(100vw - 20px);
+  }
+  .explore-dock {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 8px 10px;
+    gap: 8px;
+  }
+  .flight-pad {
+    justify-content: center;
+  }
+}

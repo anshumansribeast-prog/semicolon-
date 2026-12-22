@@ -1,0 +1,8 @@
+{
+  "name": "Punah Enterprise Core: Cosmos & Semicolon Backend System",
+  "description": "Unified enterprise backend control plane, distributed service mesh router, developer API sandbox, and telemetry analytics platform for cosmos.punah.pro and semicolon.punah.pro.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

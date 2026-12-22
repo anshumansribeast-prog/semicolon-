@@ -29,17 +29,40 @@
     return new RegExp("\\b" + escapeRegExp(phrase) + "\\b").test(lower);
   }
 
+  var QUICK_PROMPTS = [
+    { label: "Compare Earth & Mars", prompt: "Compare Earth and Mars" },
+    { label: "Weight 65 kg on Jupiter", prompt: "What is my weight of 65 kg on Jupiter?" },
+    { label: "Light travel to Saturn", prompt: "Light travel time to Saturn" },
+    { label: "Tonight's Moon", prompt: "What phase is tonight's Moon?" },
+    { label: "JWST & Artemis", prompt: "Tell me about JWST and Artemis missions" },
+    { label: "NASA Picture of the Day", prompt: "Show NASA picture of the day" }
+  ];
+
   container.className = "beast-page";
   container.innerHTML =
+    '<div class="beast-quick-bar" id="beastQuickBar" aria-label="Quick astronomy tools"></div>' +
     '<div class="beast-log" id="beastLog"></div>' +
     '<form class="beast-form" id="beastForm">' +
-      '<input type="text" id="beastInput" placeholder="Ask Beast something…" autocomplete="off">' +
+      '<input type="text" id="beastInput" placeholder="Ask Beast: compare planets, weight on Mars, light travel, Orion, JWST…" autocomplete="off">' +
       '<button type="submit" class="btn btn-primary beast-send">Send</button>' +
     '</form>';
 
+  var quickBar = container.querySelector("#beastQuickBar");
   var log = container.querySelector("#beastLog");
   var form = container.querySelector("#beastForm");
   var input = container.querySelector("#beastInput");
+
+  QUICK_PROMPTS.forEach(function (qp) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "beast-chip";
+    b.textContent = qp.label;
+    b.addEventListener("click", function () {
+      input.value = qp.prompt;
+      form.dispatchEvent(new Event("submit", { cancelable: true }));
+    });
+    quickBar.appendChild(b);
+  });
 
   function formatBeastMarkdown(text) {
     if (!text) return "";
@@ -79,7 +102,7 @@
     return html;
   }
 
-  function addMessage(text, from, imageUrl) {
+  function addMessage(text, from, imageUrl, planetRef) {
     var bubble = document.createElement("div");
     bubble.className = "beast-bubble beast-" + from;
 
@@ -95,6 +118,20 @@
           }).catch(function () {});
         });
       });
+      if (planetRef) {
+        var links = document.createElement("div");
+        links.className = "beast-links";
+        var a3d = document.createElement("a");
+        a3d.className = "beast-link-btn";
+        a3d.href = "explore-3d.html?planet=" + encodeURIComponent(planetRef.name.toLowerCase());
+        a3d.textContent = "🚀 Fly to " + planetRef.name + " in 3D";
+        var aAx = document.createElement("a");
+        aAx.className = "beast-link-btn beast-link-btn--axiom";
+        aAx.href = "/semicolon/pages/axiom.html?planet=" + encodeURIComponent(planetRef.name) + "&pipeline=beast-cosmos";
+        aAx.textContent = "✦ Code " + planetRef.name + " in Axiom →";
+        links.append(a3d, aAx);
+        bubble.appendChild(links);
+      }
     } else {
       bubble.textContent = text;
     }
@@ -195,16 +232,60 @@
   }
   loadDailyLearning();
 
+  function findPlanets(lower) {
+    if (typeof PLANETS === "undefined") return [];
+    return PLANETS.filter(function (p) { return hasWord(lower, p.name.toLowerCase()); });
+  }
   function findPlanet(lower) {
-    if (typeof PLANETS === "undefined") return null;
-    return PLANETS.find(function (p) { return hasWord(lower, p.name.toLowerCase()); });
+    return findPlanets(lower)[0] || null;
   }
   function planetReply(p) {
     var fact = p.facts[Math.floor(Math.random() * p.facts.length)];
-    return p.name + " — " + p.highlight + "\n" +
-      p.distanceKm.toLocaleString() + " million km from the Sun (" + p.distanceAu + " AU) · " +
-      (p.moons === 0 ? "no moons" : p.moons.toLocaleString() + " moon" + (p.moons === 1 ? "" : "s")) +
-      " · " + p.temp + "\n" + fact;
+    return "**" + p.name + "** — " + p.highlight + "\n" +
+      "Diameter: `" + p.diameter.toLocaleString() + " km` · Sun Distance: `" + p.distanceKm.toLocaleString() + "M km (" + p.distanceAu + " AU)`\n" +
+      "Year: `" + p.year + "` · Day: `" + p.day + "` · Gravity: `" + p.gravity + "` · Moons: `" +
+      (p.moons === 0 ? "0" : p.moons.toLocaleString()) + "` · Temp: `" + p.temp + "`\n" + fact;
+  }
+
+  function comparePlanetsReply(p1, p2) {
+    var sizeRatio = (Math.max(p1.diameter, p2.diameter) / Math.min(p1.diameter, p2.diameter)).toFixed(1);
+    var larger = p1.diameter >= p2.diameter ? p1.name : p2.name;
+    var g1 = parseFloat(p1.gravity) || 9.8;
+    var g2 = parseFloat(p2.gravity) || 9.8;
+    return "**" + p1.name + " vs " + p2.name + "** (NASA Planetary Fact Sheets)\n" +
+      "- **Diameter**: " + p1.name + " `" + p1.diameter.toLocaleString() + " km` vs " + p2.name + " `" + p2.diameter.toLocaleString() + " km` (" + larger + " is **" + sizeRatio + "×** wider)\n" +
+      "- **Gravity**: " + p1.name + " `" + p1.gravity + "` (" + (g1 / 9.8).toFixed(2) + "g) vs " + p2.name + " `" + p2.gravity + "` (" + (g2 / 9.8).toFixed(2) + "g)\n" +
+      "- **Orbit & Distance**: " + p1.name + " `" + p1.distanceAu + " AU` (`" + p1.year + "`) vs " + p2.name + " `" + p2.distanceAu + " AU` (`" + p2.year + "`)\n" +
+      "- **Moons & Temp**: " + p1.name + " `" + p1.moons + " moons`, `" + p1.temp + "` · " + p2.name + " `" + p2.moons + " moons`, `" + p2.temp + "`";
+  }
+
+  function weightCalcReply(p, lower) {
+    var numMatch = lower.match(/(\d+(?:\.\d+)?)\s*(kg|kilograms|lb|lbs|pounds)?/);
+    var mass = numMatch ? parseFloat(numMatch[1]) : 65;
+    var unit = numMatch && numMatch[2] && /lb|pound/.test(numMatch[2]) ? "lbs" : "kg";
+    var g = parseFloat(p.gravity);
+    if (isNaN(g)) return null;
+    var factor = g / 9.81;
+    var onPlanet = (mass * factor).toFixed(1);
+    return "**Surface Gravity on " + p.name + "** (`" + p.gravity + "`, `" + factor.toFixed(2) + "× Earth`)\n" +
+      "An object weighing **" + mass + " " + unit + "** on Earth would weigh **" + onPlanet + " " + unit + "** at " + p.name + "'s surface/1-bar reference level.";
+  }
+
+  function lightTravelReply(p) {
+    var distKm = p.distanceKm * 1e6;
+    var sunSec = distKm / 299792.458;
+    var sunMin = (sunSec / 60).toFixed(1);
+    var earthDeltaKm = Math.abs(p.distanceKm - 149.6) * 1e6;
+    var earthSec = earthDeltaKm / 299792.458;
+    var earthStr = earthSec < 120
+      ? Math.round(earthSec) + " seconds"
+      : earthSec < 3600
+      ? (earthSec / 60).toFixed(1) + " minutes"
+      : (earthSec / 3600).toFixed(2) + " hours";
+    return "**Light-Travel Delay to " + p.name + "** (`c = 299,792 km/s`)\n" +
+      "- **Sun → " + p.name + "** (" + p.distanceAu + " AU): `" + sunMin + " minutes`\n" +
+      "- **Earth → " + p.name + "** (at closest opposition): `" + earthStr + "`\n" +
+      "Even at the speed of light, radio commands across the solar system arrive minutes or hours after launch.";
   }
 
   function findEarth() {
@@ -234,6 +315,12 @@
     } }
   ];
   function fieldReply(p, lower) {
+    if (/\b(light\s*travel|light\s*time|how long.*light|radio signal|ping)\b/.test(lower)) {
+      return lightTravelReply(p);
+    }
+    if (/\b(weigh|weight)\b/.test(lower)) {
+      return weightCalcReply(p, lower);
+    }
     var hit = FIELD_QUERIES.find(function (fq) { return fq.keys.some(function (k) { return hasWord(lower, k); }); });
     return hit ? hit.detail(p) : null;
   }
@@ -243,7 +330,8 @@
     return CONSTELLATIONS.find(function (c) { return hasWord(lower, c.name.toLowerCase()); });
   }
   function constellationReply(c) {
-    return c.name + " (" + c.latin + ") — best seen in " + c.season + ", " + c.hemisphere.toLowerCase() + " skies.\n" + "How to find it: " + c.find + "\n" + c.myth;
+    return "**" + c.name + "** (*" + c.latin + "*) — best seen in " + c.season + ", " + c.hemisphere.toLowerCase() + " skies.\n" +
+      "**How to find it**: " + c.find + "\n" + c.myth;
   }
 
   function randomFact() {
@@ -257,7 +345,10 @@
     var frac = moonPhaseFraction(new Date());
     var name = moonPhaseName(frac);
     var illum = Math.round(moonIllumination(frac) * 100);
-    return "Right now the Moon is a " + name + ", about " + illum + "% lit. See the Moon page for any other date.";
+    var cycleDays = (frac * 29.530589).toFixed(1);
+    var daysToFull = frac <= 0.5 ? ((0.5 - frac) * 29.530589).toFixed(1) : ((1.5 - frac) * 29.530589).toFixed(1);
+    return "**Tonight's Moon**: **" + name + "** (`" + illum + "% illuminated`)\n" +
+      "Lunar cycle age: `" + cycleDays + " / 29.5 days` · Next Full Moon in ~`" + daysToFull + " days`.\nCheck the Moon page to preview any past or future date.";
   }
 
   function isGreeting(lower) {
@@ -313,27 +404,35 @@
     { match: ["titan"], reply: "Titan is Saturn's biggest moon and the only body besides Earth with stable liquid on its surface — rivers and lakes of methane under an orange nitrogen haze. Its gravity is so low you could fly there by flapping strapped-on wings." },
     { match: ["mars colon", "live on mars", "settle mars"], reply: "Mars settlement faces real problems: no magnetic field, thin carbon-dioxide air, perchlorate-laced soil and half of Earth's sunlight. Hard, not impossible — which is exactly why people keep studying it." },
     { match: ["alien", "extraterrestrial", "life out there"], reply: "No life has been confirmed anywhere but Earth. But water, organic molecules and habitable-zone planets turn out to be everywhere — so the search continues carefully among thousands of worlds." },
-    { match: ["learn", "astronomy"], reply: "Open the Learn page — eight short chapters on light, gravity, stars, planets, galaxies, life, the Big Bang, and how to observe." },
-    { match: ["nasa"], reply: "NASA is the USA's space agency — it's run missions from the Apollo Moon landings to the Mars rovers to the James Webb telescope. The planet numbers on this site come from NASA's own fact sheets." },
+    { match: ["artemis", "gateway", "chandrayaan"], reply: "**Artemis & Chandrayaan** focus on the Moon's south polar region, where permanently shadowed craters trap ancient water ice vital for propellant and life support. Explore active missions in our **Observatory** page." },
+    { match: ["bortle", "light pollution", "binocular", "observing"], reply: "Under **Bortle 7–9** city skies you can still spot Jupiter's moons, Saturn's rings, and Orion's Trapezium. Step to **Bortle 4** or darker with 10×50 binoculars and 25 minutes of dark adaptation to see Andromeda and Milky Way dust lanes." },
+    { match: ["spectral", "o b a f g k m", "o-type", "red dwarf"], reply: "Stars follow **O-B-A-F-G-K-M** from hot blue giants (30,000+ K) to cool red dwarfs (~3,000 K). Our Sun is a yellow **G2V** star at ~5,772 K; over 75% of Milky Way stars are long-lived M-type red dwarfs." },
+    { match: ["observatory", "learn", "astronomy"], reply: "Open the **Observatory Field Manual** (`observatory.html`) — active space missions (JWST, Voyager, Europa Clipper), stellar spectral classes, Bortle observing scales, and 8 astrophysics chapters." },
+    { match: ["nasa"], reply: "NASA is the USA's space agency — running missions from Apollo and Mars Perseverance to Europa Clipper and the James Webb Space Telescope. Every planetary measurement in Beast comes from NASA's planetary fact sheets." },
     { match: ["bye"], reply: "Clear skies!" }
   ];
-  var DEFAULT_REPLY = "Not sure about that one — try a planet, a constellation like 'Orion', 'moon', 'fact', or open the Learn page.";
+  var DEFAULT_REPLY = "Not sure about that one — try comparing two planets (e.g. 'Compare Earth and Mars'), asking for weight on Jupiter, light travel to Saturn, Orion, tonight's Moon, or open Observatory.";
 
   function ruleReply(text) {
     var lower = text.toLowerCase();
-    var planet = findPlanet(lower);
-    if (planet) return fieldReply(planet, lower) || planetReply(planet);
+    var matchedPlanets = findPlanets(lower);
+    if (matchedPlanets.length >= 2) {
+      return { text: comparePlanetsReply(matchedPlanets[0], matchedPlanets[1]), planet: matchedPlanets[0] };
+    }
+    if (matchedPlanets.length === 1) {
+      return { text: fieldReply(matchedPlanets[0], lower) || planetReply(matchedPlanets[0]), planet: matchedPlanets[0] };
+    }
     var constellation = findConstellation(lower);
-    if (constellation) return constellationReply(constellation);
-    if (hasWord(lower, "moon")) return moonReply();
+    if (constellation) return { text: constellationReply(constellation), planet: null };
+    if (hasWord(lower, "moon")) return { text: moonReply(), planet: null };
     if (hasWord(lower, "fact") || hasWord(lower, "random")) {
       var f = randomFact();
-      if (f) return f;
+      if (f) return { text: f, planet: null };
     }
     var greet = greetingReply(text, lower);
-    if (greet) return greet;
+    if (greet) return { text: greet, planet: null };
     var hit = REPLIES.find(function (r) { return r.match.some(function (phrase) { return hasWord(lower, phrase); }); });
-    return hit ? hit.reply : null;
+    return hit ? { text: hit.reply, planet: null } : null;
   }
 
   var BEAST_SERVER_URL = "/api/beast";
@@ -478,8 +577,8 @@
     input.value = "";
     var lower = text.toLowerCase();
     if (isApodRequest(lower) || isApodRefreshRequest(lower)) { showTodaysApod(isApodRefreshRequest(lower)); return; }
-    function finishReply(reply) {
-      addMessage(reply, "bot");
+    function finishReply(reply, planetRef) {
+      addMessage(reply, "bot", null, planetRef || null);
       chatHistory.push({ role: "assistant", content: reply });
       if (window.ExplainVoices && window.ExplainVoices.isExplain(text)) {
         window.ExplainVoices.forChat(text, reply).forEach(function (line) {
@@ -487,18 +586,21 @@
         });
       }
     }
-    var reply = ruleReply(text);
-    if (!reply && window.ExplainVoices && window.ExplainVoices.isExplain(text)) {
-      reply = "Beast: point me at a lesson or a planet and I will keep the site's numbers. Mira and the helper will say the same idea in their own words.";
+    var matched = ruleReply(text);
+    if (!matched && window.ExplainVoices && window.ExplainVoices.isExplain(text)) {
+      matched = {
+        text: "Beast: point me at a planet, mission, or sky phenomenon and I will keep NASA's canonical numbers. Axiom and the helper will translate the same idea into steps.",
+        planet: null
+      };
     }
-    if (reply) {
-      finishReply(reply);
+    if (matched) {
+      finishReply(matched.text, matched.planet);
       return;
     }
     var thinking = showThinking();
     askOllama(text).then(function (ollamaReply) {
       thinking.remove();
-      finishReply(ollamaReply || DEFAULT_REPLY);
+      finishReply(ollamaReply || DEFAULT_REPLY, null);
     });
   });
 })();

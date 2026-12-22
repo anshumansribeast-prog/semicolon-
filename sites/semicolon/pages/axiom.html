@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Axiom AI — Claude-Style Coding Workbench · Semicolon</title>
+  <meta name="description" content="Axiom is Semicolon's Claude-style coding AI grounded in all 10 Semicolon curriculum tracks, live Artifacts previews, and Cosmos Beast compatibility.">
+  <link rel="stylesheet" href="../css/style.css?v=20260823a">
+  <link rel="stylesheet" href="../css/axiom-claude.css?v=20261221a">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23c96442'/><text x='16' y='23' font-size='22' font-family='monospace' fill='white' text-anchor='middle'>;</text></svg>">
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site-header">
+  <nav class="container nav" aria-label="Main navigation">
+    <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">;</span> Semicolon</a>
+    <ul class="nav-menu" id="navMenu">
+      <li><a class="nav-link" href="../index.html">Home</a></li>
+      <li class="has-dropdown">
+        <a class="nav-link" href="learn.html">Learn
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </a>
+        <ul class="dropdown">
+          <li><a href="learn.html?cat=Python">Python <small>Automate things, work with data</small></a></li>
+          <li><a href="learn.html?cat=Web">Web <small>HTML, CSS and JavaScript</small></a></li>
+          <li><a href="learn.html?cat=Tools">Tools <small>Git, the terminal, editors</small></a></li>
+          <li><a href="learn.html?cat=Core Skills">Core Skills <small>Debugging and problem solving</small></a></li>
+          <li><a href="learn.html?cat=Projects">Projects <small>Build and ship something real</small></a></li>
+        </ul>
+      </li>
+      <li><a class="nav-link" href="concepts.html">Concepts</a></li>
+      <li><a class="nav-link" href="playground.html">Practice</a></li>
+      <li><a class="nav-link" href="projects.html">Projects</a></li>
+      <li><a class="nav-link" href="student-hub.html">My Learning</a></li>
+      <li><a class="nav-link" href="axiom.html" aria-current="page">Axiom AI</a></li>
+      <li><a class="nav-link" href="blog.html">Blog</a></li>
+      <li><a class="nav-link" href="about.html">About</a></li>
+      <li><a class="nav-link" href="contact.html">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a class="btn btn--primary btn--sm nav-cta" href="https://cosmos.punah.pro/explore-3d.html">Cosmos 3D</a>
+      <button class="icon-btn" type="button" data-theme-toggle aria-pressed="false"></button>
+      <button class="icon-btn nav-toggle" type="button" aria-expanded="false" aria-controls="navMenu" aria-label="Open menu"></button>
+    </div>
+  </nav>
+</header>
+
+<main id="main" class="claude-shell" data-knowledge-account="semicolon">
+  <!-- Left Sidebar: Sessions & Semicolon Knowledge Library -->
+  <aside class="claude-sidebar" id="axiomSidebar" aria-label="Axiom sessions and knowledge">
+    <button type="button" class="claude-new-btn" id="newChatBtn">+ New chat</button>
+    <div class="claude-side-label">Recent Sessions</div>
+    <div class="claude-thread-list" id="threadList"></div>
+
+    <div class="claude-side-label">Attach Semicolon Knowledge</div>
+    <div class="claude-knowledge-box" id="sidebarKnowledge"></div>
+
+    <div class="claude-sidebar-links">
+      <a href="https://cosmos.punah.pro/explore-3d.html">🚀 Cosmos 3D Planet Game</a>
+      <a href="https://cosmos.punah.pro/beast.html">🪐 Ask Beast on Cosmos</a>
+      <a href="learn.html">📚 Semicolon Tracks &amp; Video</a>
+    </div>
+  </aside>
+
+  <!-- Center Editorial Claude Workspace -->
+  <section class="claude-main" aria-label="Axiom conversational workspace">
+    <div class="claude-topbar">
+      <div class="claude-topbar-left">
+        <button type="button" class="sidebar-mobile-btn" id="mobileSidebarBtn">☰ Sessions</button>
+        <span class="claude-brand-badge"><span class="claude-spark" aria-hidden="true">✦</span> Axiom</span>
+      </div>
+      <div class="claude-status-line">
+        <span id="axiomStatus">Connecting Semicolon Knowledge…</span>
+        <button type="button" class="artifact-mobile-btn" id="toggleArtifactBtn" hidden>Artifact</button>
+      </div>
+    </div>
+
+    <div class="claude-feed" id="axiomFeed" aria-live="polite"></div>
+
+    <div class="claude-composer-wrap">
+      <form class="claude-composer" id="axiomForm">
+        <div class="claude-attached-context" id="attachedContextWrap" hidden>
+          <span id="attachedContextText"></span>
+          <button type="button" id="clearContextBtn" aria-label="Remove attached knowledge context">×</button>
+        </div>
+
+        <label class="sr-only" for="axiomInput">Message Axiom</label>
+        <textarea id="axiomInput" rows="2" placeholder="Ask Axiom anything about code, paste an error traceback, or map Cosmos planets…" required></textarea>
+
+        <div class="claude-composer-bar">
+          <div class="claude-mode-pills" role="tablist" aria-label="Axiom Mode">
+            <button type="button" class="claude-mode-pill is-active" data-axiom-mode="axiom-core">Axiom Core</button>
+            <button type="button" class="claude-mode-pill" data-axiom-mode="axiom-debug">Debugger</button>
+            <button type="button" class="claude-mode-pill" data-axiom-mode="beast-cosmos">Beast × Cosmos</button>
+            <button type="button" class="claude-mode-pill" data-axiom-mode="fullstack-pipeline">Full-Stack</button>
+          </div>
+          <div class="claude-composer-actions">
+            <button type="button" class="claude-ghost-btn" id="axiomRegen" hidden>Retry</button>
+            <button type="button" class="claude-ghost-btn" id="axiomStop" hidden>Stop</button>
+            <button type="submit" class="claude-send-btn" id="axiomSend">Send ↑</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Right Claude-Style Artifacts Split Pane -->
+  <aside class="claude-artifact-pane" aria-label="Code and Preview Artifact">
+    <div class="artifact-header">
+      <span class="artifact-title" id="artifactTitle">Artifact</span>
+      <div class="artifact-tabs">
+        <button type="button" class="artifact-tab-btn is-active" id="artifactPreviewTab">Preview</button>
+        <button type="button" class="artifact-tab-btn" id="artifactCodeTab">Code</button>
+        <button type="button" class="artifact-tab-btn" id="artifactCopyBtn">Copy</button>
+        <button type="button" class="artifact-tab-btn" id="artifactCloseBtn" aria-label="Close artifact">×</button>
+      </div>
+    </div>
+    <div class="artifact-body" id="artifactBody"></div>
+  </aside>
+</main>
+
+<script src="../js/config.js"></script>
+<script src="../js/data.js"></script>
+<script src="../components/ui.js"></script>
+<script src="../js/main.js"></script>
+<script src="../js/axiom-knowledge.js"></script>
+<script src="../js/axiom-api.js"></script>
+<script src="../js/axiom-claude.js"></script>
+</body>
+</html>

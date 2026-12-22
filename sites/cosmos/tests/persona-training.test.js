@@ -26,8 +26,8 @@ assert.match(BEAST_PERSONA, /9\.46 trillion/);
 assert.doesNotMatch(BEAST_PERSONA, /You are Ada/);
 assert.equal(BEAST_SITE, "https://cosmos.punah.pro");
 
-assert.match(ADA_PERSONA, /Mira/);
-assert.match(ADA_PERSONA, /Ada/);
+assert.match(ADA_PERSONA, /Axiom/);
+assert.match(ADA_PERSONA, /Claude-style/i);
 assert.match(ADA_PERSONA, /coding tutor/i);
 assert.match(ADA_PERSONA, /semicolon\.punah\.pro/);
 assert.match(ADA_PERSONA, /Python/);
@@ -40,6 +40,7 @@ assert.equal(normalizePage("/"), "home");
 
 assert.match(cosmosPagePerspective("quiz.html"), /do not recite the multiple-choice/i);
 assert.match(cosmosPagePerspective("planets.html"), /NASA fact-sheet/);
+assert.match(cosmosPagePerspective("observatory.html"), /Observatory/i);
 assert.match(semicolonPagePerspective("/pages/learn.html"), /track/i);
 assert.match(buildAdaSystemPrompt({ page: "playground", visitorName: "AnshX" }), /AnshX/);
 assert.match(buildAdaSystemPrompt({ page: "playground" }), /Practice/);

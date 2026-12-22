@@ -60,8 +60,8 @@ export default function App() {
           <a href="/cosmos/explore-3d.html" className="hover:text-white transition-colors whitespace-nowrap shrink-0">
             Cosmos 3D Game
           </a>
-          <a href="/semicolon/pages/ada.html" className="hover:text-white transition-colors whitespace-nowrap shrink-0">
-            Semicolon AI Chat
+          <a href="/semicolon/pages/axiom.html" className="hover:text-white transition-colors whitespace-nowrap shrink-0">
+            Axiom AI (Claude-Style)
           </a>
           <button
             type="button"
@@ -118,9 +118,9 @@ export default function App() {
                     </span>
                     <span>astronomy-site</span>
                   </div>
-                  <h2 className="text-xl font-bold text-white">Cosmos — 3D Planet Explorer &amp; Sky Guide</h2>
+                  <h2 className="text-xl font-bold text-white">Cosmos — 3D Planet Explorer &amp; Observatory</h2>
                   <p className="text-sm text-slate-300 mt-2 leading-relaxed">
-                    Includes the new Three.js 3D spacecraft explorer game with all planets linked to Semicolon coding parallels, interactive walkthrough video in About &amp; Learn, and fixed navigation and links.
+                    Includes the Three.js 3D spacecraft explorer linking all planets to Semicolon Axiom, the upgraded Observatory Field Manual (JWST/Voyager/Artemis missions, spectral classes, Bortle sky guide), and enhanced Beast astronomy calculators.
                   </p>
                 </div>
 
@@ -139,16 +139,16 @@ export default function App() {
                       Home
                     </a>
                     <a
-                      href="/cosmos/about.html"
+                      href="/cosmos/observatory.html"
                       className="px-4 py-2 text-xs font-medium bg-slate-800 text-slate-100 rounded-lg hover:bg-slate-700 transition-colors"
                     >
-                      About + Video
+                      Observatory + Video
                     </a>
                     <a
-                      href="/cosmos/knowledge.html"
+                      href="/cosmos/beast.html"
                       className="px-4 py-2 text-xs font-medium bg-slate-800 text-slate-100 rounded-lg hover:bg-slate-700 transition-colors"
                     >
-                      Learn + Video
+                      Beast AI
                     </a>
                   </div>
                   <div>
@@ -173,19 +173,19 @@ export default function App() {
                     </span>
                     <span>semicolon</span>
                   </div>
-                  <h2 className="text-xl font-bold text-white">Semicolon — ChatGPT AI &amp; Beast Pipeline</h2>
+                  <h2 className="text-xl font-bold text-white">Semicolon — Axiom AI (Claude Style) &amp; CS Reference</h2>
                   <p className="text-sm text-slate-300 mt-2 leading-relaxed">
-                    Upgraded to a ChatGPT-style multi-thread conversational AI workspace uniting Ada coding tutor and Beast Cosmos pipelines, interactive video tutorials in About &amp; Learn, and fixed navigation.
+                    Renamed from Ada to <strong>Axiom</strong> in a warm Claude-style split-screen editorial workbench with Semicolon Knowledge retrieval, live HTML/JS/SVG Artifacts Preview, and Developer Field Reference guides.
                   </p>
                 </div>
 
                 <div className="space-y-3 pt-4 border-t border-slate-800">
                   <div className="flex flex-wrap gap-2">
                     <a
-                      href="/semicolon/pages/ada.html"
+                      href="/semicolon/pages/axiom.html"
                       className="px-4 py-2 text-xs font-semibold bg-emerald-500 text-slate-950 rounded-lg hover:bg-emerald-400 transition-colors inline-flex items-center gap-1.5"
                     >
-                      Open ChatGPT-Style AI <ExternalLink className="w-3.5 h-3.5" />
+                      Open Axiom (Claude Style) <ExternalLink className="w-3.5 h-3.5" />
                     </a>
                     <a
                       href="/semicolon/"
@@ -203,7 +203,7 @@ export default function App() {
                       href="/semicolon/pages/learn.html"
                       className="px-4 py-2 text-xs font-medium bg-slate-800 text-slate-100 rounded-lg hover:bg-slate-700 transition-colors"
                     >
-                      Learn + Video
+                      Learn + Reference
                     </a>
                   </div>
                   <div>

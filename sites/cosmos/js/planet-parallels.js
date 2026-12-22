@@ -239,7 +239,7 @@ export const COSMOS_PLANETS_3D = [
       concept: "APIs, Async Fetch & Network Streams",
       topic: "APIs and Async Fetch",
       summary: "Neptune was predicted purely by calculating unseen gravitational pulls—just like querying a remote API endpoint across the internet and awaiting the response.",
-      codeSnippet: "const res = await fetch('/api/ada', {\n  method: 'POST',\n  body: JSON.stringify({ topic: 'Neptune' })\n});",
+      codeSnippet: "const res = await fetch('/api/axiom', {\n  method: 'POST',\n  body: JSON.stringify({ topic: 'Neptune' })\n});",
       lang: "javascript"
     }
   }
@@ -270,11 +270,11 @@ export function findNearestPlanet(position, maxScanDistance = 14) {
 }
 
 export function buildSemicolonDeepLink(planet) {
-  if (!planet || !planet.semicolon) return "/semicolon/pages/ada.html";
+  if (!planet || !planet.semicolon) return "/semicolon/pages/axiom.html";
   const params = new URLSearchParams({
     topic: planet.semicolon.topic,
     planet: planet.name,
     pipeline: "beast-cosmos"
   });
-  return `/semicolon/pages/ada.html?${params.toString()}`;
+  return `/semicolon/pages/axiom.html?${params.toString()}`;
 }

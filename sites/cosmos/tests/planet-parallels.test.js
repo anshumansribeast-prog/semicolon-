@@ -37,7 +37,7 @@ test("findNearestPlanet detects closest body within scan threshold", () => {
 test("buildSemicolonDeepLink formats valid query params for Semicolon AI", () => {
   const jupiter = findPlanetById("jupiter");
   const url = buildSemicolonDeepLink(jupiter);
-  assert.ok(url.startsWith("/semicolon/pages/ada.html?"));
+  assert.ok(url.startsWith("/semicolon/pages/axiom.html?"));
   assert.ok(url.includes("planet=Jupiter"));
   assert.ok(url.includes("pipeline=beast-cosmos"));
 });

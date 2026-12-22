@@ -114,55 +114,77 @@
     },
     {
       id: "ai",
-      title: "03 · ChatGPT-Style Ada & Beast Pipeline",
+      title: "03 · Claude-Style Axiom & Knowledge Engine",
       duration: 12,
-      caption: "Ask Semicolon AI anything in natural conversation—switch seamlessly between coding lessons, Beast astronomy knowledge, and full-stack architecture.",
+      caption: "Axiom writes in calm Claude style, grounds every reply in Semicolon's 10 curriculum tracks, and renders live HTML/CSS/JS Artifacts side-by-side.",
       draw: function (ctx, w, h, t) {
-        ctx.fillStyle = "#0b1220";
+        ctx.fillStyle = "#191816";
         ctx.fillRect(0, 0, w, h);
 
-        ctx.fillStyle = "#ffffff";
-        ctx.font = "700 16px sans-serif";
-        ctx.fillText("Unified Semicolon AI + Beast Pipeline", 40, 34);
+        ctx.fillStyle = "#f0ede6";
+        ctx.font = "700 16px Georgia, serif";
+        ctx.fillText("Axiom · Semicolon Knowledge + Live Artifacts", 40, 34);
 
-        // User bubble
-        ctx.fillStyle = "#1d4ed8";
+        // User card (warm parchment)
+        ctx.fillStyle = "#2a2824";
+        ctx.strokeStyle = "#444038";
+        ctx.lineWidth = 1.5;
         ctx.beginPath();
-        ctx.roundRect(w - 380, 62, 330, 58, 14);
+        ctx.roundRect(w - 390, 58, 340, 50, 12);
         ctx.fill();
-        ctx.fillStyle = "#ffffff";
-        ctx.font = "14px sans-serif";
-        ctx.fillText("Explain Saturn's rings in CSS Grid!", w - 360, 96);
+        ctx.stroke();
+        ctx.fillStyle = "#f0ede6";
+        ctx.font = "13px sans-serif";
+        ctx.fillText("Build Saturn's rings in CSS Grid!", w - 372, 88);
 
-        // Pipeline nodes pulse
+        // Knowledge grounding pills
         var pulse = Math.floor(t * 2) % 3;
-        var nodes = ["Semicolon Tutor", "Beast × Cosmos", "Full-Stack API"];
+        var nodes = ["Semicolon Knowledge", "Traceback Debugger", "Beast × Cosmos"];
         nodes.forEach(function (n, idx) {
-          var nx = 50 + idx * 240;
-          ctx.fillStyle = idx === pulse ? "#1d4ed8" : "#152038";
-          ctx.strokeStyle = "#3b82f6";
+          var nx = 46 + idx * 240;
+          ctx.fillStyle = idx === pulse ? "#c96442" : "#22211e";
+          ctx.strokeStyle = "#c96442";
           ctx.beginPath();
-          ctx.roundRect(nx, 145, 210, 42, 999);
+          ctx.roundRect(nx, 126, 214, 38, 999);
           ctx.fill();
           ctx.stroke();
           ctx.fillStyle = "#ffffff";
-          ctx.font = "600 13px sans-serif";
-          ctx.fillText(n, nx + 24, 171);
+          ctx.font = "600 12px sans-serif";
+          ctx.fillText(n, nx + 24, 150);
         });
 
-        // AI response
-        ctx.fillStyle = "#152038";
-        ctx.strokeStyle = "#334155";
+        // Split response + Artifact preview
+        ctx.fillStyle = "#22211e";
+        ctx.strokeStyle = "#32302b";
         ctx.beginPath();
-        ctx.roundRect(50, 208, w - 100, 98, 14);
+        ctx.roundRect(46, 184, 390, 120, 12);
         ctx.fill();
         ctx.stroke();
-        ctx.fillStyle = "#38bdf8";
-        ctx.font = "700 13px monospace";
-        ctx.fillText("Semicolon AI:", 70, 236);
-        ctx.fillStyle = "#e2e8f0";
-        ctx.font = "14px monospace";
-        ctx.fillText(".saturn { display: grid; place-items: center; }", 70, 266);
+        ctx.fillStyle = "#da7756";
+        ctx.font = "700 13px sans-serif";
+        ctx.fillText("✦ Axiom · Matched CSS Box Model", 64, 212);
+        ctx.fillStyle = "#e2ddd5";
+        ctx.font = "13px monospace";
+        ctx.fillText(".saturn { display: grid; padding: 24px; }", 64, 244);
+
+        ctx.fillStyle = "#141311";
+        ctx.strokeStyle = "#da7756";
+        ctx.beginPath();
+        ctx.roundRect(454, 184, 296, 120, 12);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = "#da7756";
+        ctx.font = "700 12px sans-serif";
+        ctx.fillText("Live Artifact Preview", 472, 208);
+        ctx.strokeStyle = "rgba(232, 196, 122, 0.7)";
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.ellipse(602, 256, 56, 18, -0.2, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.fillStyle = "#e8c47a";
+        ctx.beginPath();
+        ctx.arc(602, 256, 18, 0, Math.PI * 2);
+        ctx.fill();
       }
     },
     {
@@ -233,7 +255,7 @@
           '<button type="button" class="btn btn--primary btn--sm sv-play-btn">▶ Play</button>' +
           '<input type="range" class="sv-scrubber" min="0" max="12" step="0.1" value="0" aria-label="Video timeline">' +
           '<span class="sv-time" data-sv-time>00:00 / 00:12</span>' +
-          '<a class="btn btn--ghost btn--sm" href="ada.html">Try in AI Chat →</a>' +
+          '<a class="btn btn--ghost btn--sm" href="axiom.html">Try in AI Chat →</a>' +
         '</div>' +
         '<div class="sv-chapters" data-sv-chapters></div>' +
       '</div>';

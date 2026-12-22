@@ -10,7 +10,8 @@ import fs from 'fs';
 import { fileURLToPath } from 'url';
 import dotenv from 'dotenv';
 import { GoogleGenAI } from '@google/genai';
-import { buildPipelineSystemPrompt, buildFallbackReply } from './src/utils/aiPipelines.ts';
+import { buildPipelineSystemPrompt, buildBeastSystemPrompt, buildFallbackReply } from './src/utils/aiPipelines.ts';
+import { retrieveSemicolonKnowledge, SEMICOLON_KNOWLEDGE } from './src/utils/semicolonKnowledge.ts';
 
 dotenv.config();
 
@@ -20,9 +21,16 @@ const PORT = Number(process.env.PORT) || 3000;
 
 app.use(express.json({ limit: '1mb' }));
 
-// Initialize Gemini AI if key is present
+// Initialize Gemini AI per @google/genai SDK guidelines
 const aiApiKey = process.env.GEMINI_API_KEY || '';
-const gemini = aiApiKey ? new GoogleGenAI({ apiKey: aiApiKey }) : null;
+const gemini = aiApiKey
+  ? new GoogleGenAI({
+      apiKey: aiApiKey,
+      httpOptions: { headers: { 'User-Agent': 'aistudio-build' } }
+    })
+  : null;
+
+const GEMINI_TEXT_MODEL = 'gemini-helium';
 
 // In-Memory Enterprise Store for cosmos.punah.pro & semicolon.punah.pro
 const store = {
@@ -40,22 +48,22 @@ const store = {
     ]
   },
   services: [
-    { id: 'cosmos-site', name: 'Cosmos Astronomy + 3D Explorer', domain: 'cosmos.punah.pro', status: 'Operational', qps: '14,250 req/s', version: 'v3.0.0' },
-    { id: 'cosmos-beast', name: 'Beast AI Astronomy Brain', domain: 'cosmos.punah.pro', status: 'Operational', qps: '4,120 req/s', version: 'v2.5.0' },
-    { id: 'semicolon-site', name: 'Semicolon Coding School', domain: 'semicolon.punah.pro', status: 'Operational', qps: '9,840 req/s', version: 'v3.0.0' },
-    { id: 'semicolon-ada', name: 'Semicolon AI (ChatGPT & Pipeline)', domain: 'semicolon.punah.pro', status: 'Operational', qps: '6,310 runs/s', version: 'v3.0.0' }
+    { id: 'cosmos-site', name: 'Cosmos Observatory + 3D Explorer', domain: 'cosmos.punah.pro', status: 'Operational', qps: '14,250 req/s', version: 'v4.0.0' },
+    { id: 'cosmos-beast', name: 'Beast Astronomy Intelligence', domain: 'cosmos.punah.pro', status: 'Operational', qps: '4,890 req/s', version: 'v3.2.0' },
+    { id: 'semicolon-site', name: 'Semicolon Coding School', domain: 'semicolon.punah.pro', status: 'Operational', qps: '9,840 req/s', version: 'v4.0.0' },
+    { id: 'semicolon-axiom', name: 'Axiom (Claude-Style Semicolon AI)', domain: 'semicolon.punah.pro', status: 'Operational', qps: '7,410 runs/s', version: 'v4.0.0' }
   ],
   logs: [
     { id: 'log-101', timestamp: new Date(Date.now() - 120000).toISOString(), domain: 'cosmos.punah.pro', method: 'GET', path: '/cosmos/explore-3d.html', status: 200, latency: '11ms', ip: '192.168.1.45', region: 'us-east-1' },
-    { id: 'log-102', timestamp: new Date(Date.now() - 95000).toISOString(), domain: 'semicolon.punah.pro', method: 'POST', path: '/api/ada', status: 200, latency: '142ms', ip: '10.0.4.12', region: 'eu-central-1' },
-    { id: 'log-103', timestamp: new Date(Date.now() - 60000).toISOString(), domain: 'cosmos.punah.pro', method: 'POST', path: '/api/beast', status: 200, latency: '89ms', ip: '172.16.8.99', region: 'ap-south-1' }
+    { id: 'log-102', timestamp: new Date(Date.now() - 95000).toISOString(), domain: 'semicolon.punah.pro', method: 'POST', path: '/api/axiom', status: 200, latency: '118ms', ip: '10.0.4.12', region: 'eu-central-1' },
+    { id: 'log-103', timestamp: new Date(Date.now() - 60000).toISOString(), domain: 'cosmos.punah.pro', method: 'POST', path: '/api/beast', status: 200, latency: '84ms', ip: '172.16.8.99', region: 'ap-south-1' }
   ],
   knowledgeAccount: {
     visitor: 'Explorer',
-    cosmos: { beast: 105, explored3d: 9, helper: 12 },
-    semicolon: { ada: 81, helper: 15 }
+    cosmos: { beast: 120, explored3d: 9, observatory: 12 },
+    semicolon: { axiom: SEMICOLON_KNOWLEDGE.length * 10, helper: 15 }
   },
-  beastLearned: 105,
+  beastLearned: 120,
   visits: [] as any[],
   clientErrors: [] as any[]
 };
@@ -98,7 +106,7 @@ app.get('/api/health', (_req, res) => {
   res.json({
     status: 'healthy',
     timestamp: new Date().toISOString(),
-    version: '4.4.0-enterprise',
+    version: '5.0.0-enterprise',
     environment: process.env.NODE_ENV || 'development',
     aiConnected: Boolean(gemini),
     system: store.system
@@ -131,116 +139,210 @@ app.get('/api/database/records', (_req, res) => {
   });
 });
 
-// Semicolon Ada ChatGPT & Pipeline Endpoint
-app.get('/api/ada', (_req, res) => {
+// Semicolon Knowledge Index Endpoint (directly exposes Semicolon knowledge to Axiom AI)
+app.get('/api/semicolon/knowledge', (_req, res) => {
   res.json({
-    ok: true,
-    api: Boolean(gemini),
-    model: gemini ? 'gemini-2.5-flash' : 'semicolon-offline-knowledge',
-    pipelines: ['semicolon-ada', 'beast-cosmos', 'fullstack-pipeline']
+    assistant: 'Axiom',
+    entries: SEMICOLON_KNOWLEDGE
   });
 });
 
-app.post('/api/ada', async (req, res) => {
+// Shared handler for Axiom (/api/axiom + compatibility alias /api/ada)
+async function handleAxiomRequest(req: express.Request, res: express.Response) {
   const start = Date.now();
-  const { message, history = [], mode = 'semicolon-ada' } = req.body || {};
+  const { message, history = [], mode = 'axiom-core', contextTopic = '' } = req.body || {};
   const cleanMsg = String(message || '').trim();
   if (!cleanMsg) {
     return res.status(400).json({ error: 'Message is required', reply: 'Please enter a message.' });
   }
 
+  const matchedKnowledge = retrieveSemicolonKnowledge(cleanMsg, String(contextTopic || ''), 3);
+  const fallback = buildFallbackReply(mode, cleanMsg, String(contextTopic || ''));
   let reply = '';
-  let source = 'notes';
+  let source = 'semicolon-knowledge';
 
   if (gemini) {
     try {
-      const systemInstruction = buildPipelineSystemPrompt(mode);
+      const systemInstruction = buildPipelineSystemPrompt(mode, matchedKnowledge);
       const historyBlock = Array.isArray(history)
         ? history
             .slice(-10)
-            .map((h: any) => `${h.role === 'user' ? 'User' : 'Assistant'}: ${h.content || ''}`)
+            .map((h: any) => `${h.role === 'user' ? 'User' : 'Axiom'}: ${h.content || ''}`)
             .join('\n')
         : '';
 
-      const prompt = historyBlock ? `${historyBlock}\nUser: ${cleanMsg}\nAssistant:` : cleanMsg;
+      const topicPrefix = contextTopic ? `[Attached Semicolon Knowledge Context: ${contextTopic}]\n` : '';
+      const prompt = historyBlock
+        ? `${historyBlock}\nUser: ${topicPrefix}${cleanMsg}\nAxiom:`
+        : `${topicPrefix}${cleanMsg}`;
 
-      const result = await gemini.models.generateContent({
-        model: 'gemini-2.5-flash',
-        contents: prompt,
-        config: { systemInstruction }
+      const interaction = await gemini.interactions.create({
+        model: GEMINI_TEXT_MODEL,
+        input: prompt,
+        system_instruction: systemInstruction,
+        store: false
       });
-      reply = (result.text || '').trim();
-      source = 'api';
+      reply = (interaction.output_text || '').trim();
+      if (!reply) reply = fallback.reply;
+      else source = 'api';
     } catch (err: any) {
-      console.error('[api/ada] Gemini fallback triggered:', err?.message || err);
-      reply = buildFallbackReply(mode, cleanMsg);
+      console.error('[api/axiom] Gemini fallback triggered:', err?.message || err);
+      reply = fallback.reply;
     }
   } else {
-    reply = buildFallbackReply(mode, cleanMsg);
+    reply = fallback.reply;
   }
 
   const latency = Date.now() - start;
-  recordLog('semicolon.punah.pro', 'POST', '/api/ada', 200, latency);
-  res.json({ ok: true, reply, source, mode });
-});
+  recordLog('semicolon.punah.pro', 'POST', '/api/axiom', 200, latency);
+  res.json({
+    ok: true,
+    assistant: 'Axiom',
+    reply,
+    source,
+    mode,
+    reasoningSummary: fallback.reasoningSummary,
+    knowledgeTopics: matchedKnowledge.map((k) => ({
+      id: k.id,
+      title: k.title,
+      category: k.category,
+      lessonRef: k.lessonRef
+    }))
+  });
+}
+
+function getAxiomStatus(_req: express.Request, res: express.Response) {
+  res.json({
+    ok: true,
+    assistant: 'Axiom',
+    api: Boolean(gemini),
+    model: gemini ? GEMINI_TEXT_MODEL : 'semicolon-knowledge-engine',
+    pipelines: ['axiom-core', 'beast-cosmos', 'axiom-debug', 'fullstack-pipeline'],
+    knowledgeCount: SEMICOLON_KNOWLEDGE.length
+  });
+}
+
+app.get('/api/axiom', getAxiomStatus);
+app.post('/api/axiom', handleAxiomRequest);
+app.get('/api/ada', getAxiomStatus);
+app.post('/api/ada', handleAxiomRequest);
 
 // Cosmos Beast Endpoints
 app.get('/api/beast/learned', (_req, res) => {
-  res.json({ count: store.beastLearned });
+  res.json({
+    count: store.beastLearned,
+    summary: `Beast tracks ${store.beastLearned} verified NASA, astrophysics, and space mission facts today.`
+  });
 });
 
-app.get('/api/beast/apod', (_req, res) => {
-  res.json({
-    title: 'Carina Nebula — Cosmic Cliffs',
-    date: new Date().toISOString().slice(0, 10),
-    explanation:
-      'Captured in infrared light, young massive stars carve towering valleys of interstellar gas and dust across the edge of NGC 3324.',
-    url: 'https://apod.nasa.gov/apod/astropix.html'
-  });
+const CARINA_SVG_URI =
+  'data:image/svg+xml;utf8,' +
+  encodeURIComponent(
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#071324"/>
+          <stop offset="55%" stop-color="#1b3048"/>
+          <stop offset="100%" stop-color="#3b2016"/>
+        </linearGradient>
+        <radialGradient id="neb" cx="62%" cy="32%" r="55%">
+          <stop offset="0%" stop-color="#f7b267" stop-opacity="0.72"/>
+          <stop offset="45%" stop-color="#c96442" stop-opacity="0.45"/>
+          <stop offset="100%" stop-color="#0b1323" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <rect width="800" height="360" fill="url(#sky)"/>
+      <rect width="800" height="360" fill="url(#neb)"/>
+      <path d="M0 245 Q130 165 245 215 T490 185 T720 140 L800 160 L800 360 L0 360 Z" fill="#6d3a24" opacity="0.88"/>
+      <path d="M0 280 Q180 215 350 250 T640 205 L800 225 L800 360 L0 360 Z" fill="#2c1710" opacity="0.95"/>
+      <circle cx="150" cy="70" r="2.2" fill="#fff7d6"/><circle cx="310" cy="52" r="3" fill="#ffd9a0"/>
+      <circle cx="520" cy="84" r="2.5" fill="#ffffff"/><circle cx="670" cy="48" r="2" fill="#bfe0ff"/>
+      <circle cx="420" cy="115" r="1.8" fill="#ffe2b8"/><circle cx="615" cy="112" r="2.2" fill="#ffffff"/>
+      <text x="24" y="334" fill="#f7dec0" font-family="system-ui,sans-serif" font-size="14" font-weight="600">JWST NIRCam · Carina Nebula Cosmic Cliffs (NGC 3324)</text>
+    </svg>`
+  );
+
+let cachedApod: { date: string; title: string; summary: string; url: string } | null = null;
+
+app.get('/api/beast/apod', async (_req, res) => {
+  const today = new Date().toISOString().slice(0, 10);
+  if (cachedApod && cachedApod.date === today) {
+    return res.json({ ...cachedApod, explanation: cachedApod.summary, data: cachedApod });
+  }
+  let apodData = {
+    title: 'Carina Nebula — Cosmic Cliffs (JWST NIRCam)',
+    date: today,
+    summary:
+      'Captured in infrared light by JWST, young massive stars carve towering 7-light-year valleys of interstellar gas and dust across NGC 3324.',
+    url: CARINA_SVG_URI
+  };
+  try {
+    const resp = await fetch('https://api.nasa.gov/planetary/apod?api_key=DEMO_KEY', {
+      signal: AbortSignal.timeout(2500)
+    });
+    if (resp.ok) {
+      const json: any = await resp.json();
+      if (json && json.media_type === 'image' && typeof json.url === 'string') {
+        apodData = {
+          title: json.title || apodData.title,
+          date: json.date || today,
+          summary: json.explanation ? String(json.explanation).slice(0, 280) + '…' : apodData.summary,
+          url: json.url
+        };
+      }
+    }
+  } catch {
+    // Keep CARINA_SVG_URI fallback when offline or rate-limited
+  }
+  cachedApod = apodData;
+  res.json({ ...apodData, explanation: apodData.summary, data: apodData });
 });
 
 app.post('/api/beast', async (req, res) => {
   const start = Date.now();
-  const { message, history = [] } = req.body || {};
+  const { message, history = [], visitor = null, page = 'beast.html' } = req.body || {};
   const cleanMsg = String(message || '').trim();
   if (!cleanMsg) {
     return res.status(400).json({ error: { code: 'empty_message', message: 'Empty message.' } });
   }
 
   let reply = '';
-  let source = 'notes';
+  let source = 'cosmos-data';
 
   if (gemini) {
     try {
       const historyBlock = Array.isArray(history)
         ? history
-            .slice(-6)
-            .map((h: any) => `${h.role === 'user' ? 'Visitor' : 'Beast'}: ${h.content || ''}`)
+            .slice(-8)
+            .map((h: any) => `${h.role === 'user' ? 'Explorer' : 'Beast'}: ${h.content || ''}`)
             .join('\n')
         : '';
-      const prompt = historyBlock ? `${historyBlock}\nVisitor: ${cleanMsg}\nBeast:` : cleanMsg;
-      const result = await gemini.models.generateContent({
-        model: 'gemini-2.5-flash',
-        contents: prompt,
-        config: {
-          systemInstruction:
-            'You are Beast, the concise, scientifically accurate astronomy guide for cosmos.punah.pro. Answer with real NASA figures and connect concepts clearly.'
-        }
+      const prompt = historyBlock ? `${historyBlock}\nExplorer: ${cleanMsg}\nBeast:` : cleanMsg;
+
+      const interaction = await gemini.interactions.create({
+        model: GEMINI_TEXT_MODEL,
+        input: prompt,
+        system_instruction: buildBeastSystemPrompt(String(page), visitor),
+        store: false
       });
-      reply = (result.text || '').trim();
-      source = 'api';
-      store.beastLearned += 1;
+      reply = (interaction.output_text || '').trim();
+      if (reply) {
+        source = 'api';
+        store.beastLearned += 1;
+      } else {
+        reply = buildFallbackReply('beast-cosmos', cleanMsg).reply;
+      }
     } catch (err: any) {
       console.error('[api/beast] Gemini fallback triggered:', err?.message || err);
-      reply = buildFallbackReply('beast-cosmos', cleanMsg);
+      reply = buildFallbackReply('beast-cosmos', cleanMsg).reply;
     }
   } else {
-    reply = buildFallbackReply('beast-cosmos', cleanMsg);
+    reply = buildFallbackReply('beast-cosmos', cleanMsg).reply;
   }
 
   const latency = Date.now() - start;
   recordLog('cosmos.punah.pro', 'POST', '/api/beast', 200, latency);
-  res.json({ reply, source });
+  res.json({ reply, source, assistant: 'Beast' });
 });
 
 // Knowledge Account & Telemetry Endpoints
@@ -284,5 +386,5 @@ if (process.env.NODE_ENV !== 'production') {
 }
 
 app.listen(PORT, '0.0.0.0', () => {
-  console.log(`Punah Enterprise Backend serving Cosmos, Semicolon & APIs on http://localhost:${PORT}`);
+  console.log(`Punah Enterprise Backend serving Cosmos (Beast + Observatory), Semicolon (Axiom) & APIs on http://localhost:${PORT}`);
 });

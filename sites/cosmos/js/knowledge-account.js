@@ -84,8 +84,8 @@
             '" value="' + (readName() || "") + '"></label>' +
           '<button class="btn btn-ghost" type="submit">Save name</button>' +
         "</form>" +
-        '<p class="ka-hint">Henwin, Switi, Mira, or any name. Beast lives on Cosmos, not here.</p>')
-      : '<p class="ka-hint">Beast only. Mira and Ada live on Semicolon.</p>';
+        '<p class="ka-hint">Henwin, Switi, Axiom, or any name. Beast lives on Cosmos, not here.</p>')
+      : '<p class="ka-hint">Beast specializes in astronomy &amp; space missions on Cosmos. Axiom lives on Semicolon.</p>';
     root.innerHTML =
       '<p class="eyebrow">Knowledge account</p>' +
       "<h3>" + (which === "semicolon" ? "Semicolon" : "Cosmos") + "</h3>" +

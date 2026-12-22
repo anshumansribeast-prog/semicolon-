@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Learn — Cosmos</title>
-  <meta name="description" content="A clear astronomy primer: light, gravity, stars, galaxies, exoplanets, and how the universe began — written to be understood, not memorised.">
+  <title>Observatory & Deep Space Field Manual — Cosmos</title>
+  <meta name="description" content="Active space missions, astrophysics constants, spectral classes, Bortle observing guide, and eight cosmic physics primers — built to be understood.">
   <link rel="stylesheet" href="css/style.css?v=20260823a">
 </head>
 <body>
@@ -24,8 +24,7 @@
       <li><a href="facts.html">Facts</a></li>
       <li><a href="quiz.html">Quiz</a></li>
       <li><a href="beast.html">Beast</a></li>
-      <li><a href="ada.html">Ada</a></li>
-      <li><a href="knowledge.html">Learn</a></li>
+      <li><a href="observatory.html" aria-current="page">Observatory</a></li>
       <li><a href="about.html">About</a></li>
       <li id="navAccount"></li>
     </ul>
@@ -36,29 +35,115 @@
   <section>
     <div class="wrap">
       <div class="section-head">
-        <span class="eyebrow">Astronomy, taught slowly</span>
-        <h2>How the sky actually <span class="grad">works</span></h2>
+        <span class="eyebrow">Observatory &amp; Deep Space Field Manual</span>
+        <h2>How the sky &amp; <span class="grad">missions work</span></h2>
         <p>
-          Eight ideas. Read them in order, or jump. None of them need a telescope —
-          they need a picture in your head that does not fall apart when you look up.
+          Explore active spacecraft telemetry, star spectral classes, dark-sky Bortle ratings,
+          and eight core astrophysics ideas — built to give you a mental model that works under real stars.
         </p>
         <div class="btn-row" style="margin-top:1.1rem;">
-          <a class="btn btn-primary" href="explore-3d.html">Launch 3D Planet Game</a>
-          <a class="btn btn-ghost" href="/semicolon/pages/ada.html">Ask Semicolon AI</a>
+          <a class="btn btn-primary" href="explore-3d.html">🚀 Launch 3D Planet Game</a>
+          <a class="btn btn-ghost" href="beast.html">Ask Beast AI</a>
+          <a class="btn btn-ghost" href="/semicolon/pages/axiom.html">Ask Semicolon Axiom →</a>
         </div>
       </div>
 
       <div data-cosmos-video></div>
 
-      <div class="grid grid-4 toc-grid" style="margin-bottom:3rem;">
-        <a class="card reveal" href="#light"><h3>Light</h3></a>
-        <a class="card reveal" href="#gravity"><h3>Gravity</h3></a>
-        <a class="card reveal" href="#stars"><h3>Stars</h3></a>
-        <a class="card reveal" href="#planets-idea"><h3>Planets</h3></a>
-        <a class="card reveal" href="#galaxies"><h3>Galaxies</h3></a>
-        <a class="card reveal" href="#life"><h3>Life</h3></a>
-        <a class="card reveal" href="#beginning"><h3>Beginning</h3></a>
-        <a class="card reveal" href="#observe"><h3>Observing</h3></a>
+      <div class="grid grid-4 toc-grid" style="margin-bottom:2.6rem;">
+        <a class="card reveal" href="#missions"><h3>Active Missions</h3></a>
+        <a class="card reveal" href="#spectral"><h3>Stars &amp; Constants</h3></a>
+        <a class="card reveal" href="#bortle"><h3>Bortle Sky Guide</h3></a>
+        <a class="card reveal" href="#light"><h3>Light &amp; Spacetime</h3></a>
+        <a class="card reveal" href="#gravity"><h3>Gravity &amp; Orbits</h3></a>
+        <a class="card reveal" href="#stars"><h3>Fusion Engines</h3></a>
+        <a class="card reveal" href="#planets-idea"><h3>Planet Formation</h3></a>
+        <a class="card reveal" href="#galaxies"><h3>Galaxies &amp; Cosmic</h3></a>
+      </div>
+
+      <!-- NEW: Active Deep Space Missions Telemetry -->
+      <div class="section-head reveal" id="missions" style="margin-top:1.5rem;">
+        <span class="eyebrow">Humanity's Instruments</span>
+        <h2>Active <span class="grad">Space Missions</span></h2>
+        <p>Where our robotic eyes are stationed right now and what physics each instrument measures.</p>
+      </div>
+
+      <div class="grid grid-3" style="margin-bottom:3rem;">
+        <article class="card reveal">
+          <span class="eyebrow">Sun–Earth L2 · 1.5M km</span>
+          <h3>James Webb (JWST)</h3>
+          <p>A 6.5-metre gold-coated beryllium mirror observing infrared wavelengths to peer through cosmic dust and study atmospheres of distant exoplanets.</p>
+        </article>
+        <article class="card reveal">
+          <span class="eyebrow">Interstellar Space · 24B+ km</span>
+          <h3>Voyager 1 &amp; 2</h3>
+          <p>Launched in 1977 and boosted by gravity assists across the outer giants. Signals travel at light speed and still take over 22 hours to reach Earth.</p>
+        </article>
+        <article class="card reveal">
+          <span class="eyebrow">Jovian System</span>
+          <h3>Europa Clipper</h3>
+          <p>Built to fly dozens of close passes over Jupiter's icy moon Europa, mapping ice thickness and hunting plumes from the hidden global saltwater ocean below.</p>
+        </article>
+        <article class="card reveal">
+          <span class="eyebrow">Jezero Crater · Mars</span>
+          <h3>Perseverance Rover</h3>
+          <p>Scans ancient lakebed sediments with laser spectroscopy while caching core samples to test whether early Mars ever supported habitable chemistry.</p>
+        </article>
+        <article class="card reveal">
+          <span class="eyebrow">Lunar Orbit &amp; Surface</span>
+          <h3>Artemis &amp; Gateway</h3>
+          <p>Establishing sustained cislunar operations around the Moon's south polar craters, where permanently shadowed floors trap ancient water ice.</p>
+        </article>
+        <article class="card reveal">
+          <span class="eyebrow">Lunar South Pole</span>
+          <h3>Chandrayaan-3</h3>
+          <p>Demonstrated precision soft landing near the Moon's south pole and measured sulfur, aluminum, and titanium signatures directly in lunar soil.</p>
+        </article>
+      </div>
+
+      <!-- NEW: Stellar Classes & Astrophysics Constants -->
+      <div class="section-head reveal" id="spectral">
+        <span class="eyebrow">Reference Sheet</span>
+        <h2>Stellar Classes &amp; <span class="grad">Cosmic Constants</span></h2>
+        <p>Hot blue O-stars burn fast and explode young; cool red M-dwarfs glow dimly for trillions of years.</p>
+      </div>
+
+      <div class="grid grid-2" style="margin-bottom:3rem;">
+        <article class="card reveal">
+          <h3>O · B · A · F · G · K · M Spectral Sequence</h3>
+          <p><strong>O &amp; B (Blue, 10,000–45,000 K)</strong> — Ultra-luminous giants like <em>Rigel</em> that fuse core fuel in millions of years and end in core-collapse supernovae.</p>
+          <p style="margin-top:.55rem"><strong>A &amp; F (White, 6,000–10,000 K)</strong> — Bright stars like <em>Sirius</em> and <em>Polaris</em> visible even from city suburbs.</p>
+          <p style="margin-top:.55rem"><strong>G2V (Yellow-White, ~5,772 K)</strong> — Our Sun: stable 10-billion-year hydrogen fusion lifetime.</p>
+          <p style="margin-top:.55rem"><strong>K &amp; M (Orange/Red, 2,400–5,200 K)</strong> — Over 75% of stars in the Milky Way are dim red dwarfs like <em>Proxima Centauri</em>.</p>
+        </article>
+        <article class="card reveal">
+          <h3>Canonical Astrophysics Numbers</h3>
+          <p><strong>Speed of Light (c)</strong> — <code>299,792.458 km/s</code> (Moon to Earth in 1.28 s; Sun to Earth in 8 min 20 s).</p>
+          <p style="margin-top:.55rem"><strong>1 Astronomical Unit (AU)</strong> — <code>149,597,871 km</code> (mean Earth–Sun distance).</p>
+          <p style="margin-top:.55rem"><strong>1 Light-Year</strong> — <code>9.461 trillion km</code> (distance light covers in one Julian year).</p>
+          <p style="margin-top:.55rem"><strong>1 Parsec</strong> — <code>3.2616 light-years</code> (distance where 1 AU spans 1 arcsecond of parallax).</p>
+          <p style="margin-top:.55rem"><strong>Earth Escape Velocity</strong> — <code>11.186 km/s</code> (~40,270 km/h to break free of Earth's gravity well).</p>
+        </article>
+      </div>
+
+      <!-- NEW: Bortle Observing Guide -->
+      <div class="section-head reveal" id="bortle">
+        <span class="eyebrow">Observing Tonight</span>
+        <h2>Bortle Dark-Sky <span class="grad">Scale &amp; Optics</span></h2>
+      </div>
+      <div class="grid grid-3" style="margin-bottom:3rem;">
+        <article class="card reveal">
+          <h3>Bortle 7–9 · Urban Sky</h3>
+          <p>Light pollution washes out faint stars, yet you can still track Jupiter's 4 Galilean moons, Saturn's rings, the Orion Nebula core, and lunar craters.</p>
+        </article>
+        <article class="card reveal">
+          <h3>Bortle 4–6 · Suburban / Rural</h3>
+          <p>10×50 binoculars reveal the Andromeda Galaxy core, Pleiades star cluster, and Milky Way dust lanes overhead after 25 minutes of dark adaptation.</p>
+        </article>
+        <article class="card reveal">
+          <h3>Bortle 1–3 · Dark Reserve</h3>
+          <p>The Milky Way casts subtle shadows on the ground; Zodiacal light and thousands of naked-eye stars appear cleanly without optics.</p>
+        </article>
       </div>
 
       <div class="knowledge-account" data-knowledge-account="cosmos">Loading the knowledge account…</div>
@@ -125,19 +210,19 @@ print("Venus is", venus_c, "C — distance is not enough")</code></pre>
       </article>
 
       <article class="lesson card reveal" id="semicolon-story">
-        <h3>9. How Semicolon was made, and how you make a website</h3>
-        <p>Semicolon started as a promise: a free coding school a class-8 student could finish, with no framework and no build step. It was written the same way this lesson teaches — a folder of HTML, a stylesheet, and JavaScript the browser runs itself. The tutor there is <strong>Mira</strong> (earlier notes say Ada; Mira is the name). Beast stays on Cosmos with the sky. The shared habit is to show the work, not only the claim.</p>
-        <p>A website is files you can open. <strong>index.html</strong> is the structure: title, heading, paragraph. <strong>style.css</strong> is the look, linked from the head. <strong>script.js</strong> is what a click does, when you need one. Save them in one folder and open index.html in a browser. If the page is blank, a path is wrong or a tag is not closed. Read the last line of the error, then the line it names.</p>
+        <h3>9. How Cosmos &amp; Semicolon connect in code</h3>
+        <p>Semicolon started as a promise: a free coding school with no gatekeeping and real working programs. Every orbital simulation in Cosmos pairs with Semicolon's coding assistant <strong>Axiom</strong> — while <strong>Beast</strong> handles planetary physics, telescope science, and mission telemetry right here on Cosmos.</p>
+        <p>A website is files you can open and understand: <strong>index.html</strong> is structure, <strong>style.css</strong> is presentation, and <strong>script.js</strong> drives interactivity and live telemetry calculations.</p>
         <pre class="lesson-code" data-lang="html"><code>&lt;!DOCTYPE html&gt;
 &lt;html lang="en"&gt;
 &lt;head&gt;
   &lt;meta charset="utf-8"&gt;
-  &lt;title&gt;My first page&lt;/title&gt;
+  &lt;title&gt;Orbital Telemetry&lt;/title&gt;
   &lt;link rel="stylesheet" href="style.css"&gt;
 &lt;/head&gt;
 &lt;body&gt;
-  &lt;h1&gt;Hello&lt;/h1&gt;
-  &lt;p&gt;This file is the website.&lt;/p&gt;
+  &lt;h1&gt;Cosmos Observatory&lt;/h1&gt;
+  &lt;p&gt;Powered by real NASA numbers.&lt;/p&gt;
 &lt;/body&gt;
 &lt;/html&gt;</code></pre>
       </article>

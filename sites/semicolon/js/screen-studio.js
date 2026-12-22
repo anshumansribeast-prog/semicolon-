@@ -105,11 +105,11 @@
           '</div>' +
         '</div>' +
 
-        '<!-- Synchronized Ada Narration -->' +
+        '<!-- Synchronized Axiom Narration -->' +
         '<div class="studio-narration">' +
-          '<div class="studio-ada-avatar">Ada</div>' +
+          '<div class="studio-ada-avatar">Axiom</div>' +
           '<div class="studio-narration-body">' +
-            '<div class="studio-narration-title">Ada\'s Explanation</div>' +
+            '<div class="studio-narration-title">Axiom\'s Explanation</div>' +
             '<div class="studio-narration-text" id="studioNarrationText">Initializing demonstration...</div>' +
           '</div>' +
         '</div>' +

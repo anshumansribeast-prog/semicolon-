@@ -1,6 +1,6 @@
 /* ===================================================================
    explainer-video.js — Playable interactive animated video guide
-   Embedded into Cosmos About & Learn pages so visitors immediately
+   Embedded into Cosmos About & Observatory pages so visitors immediately
    understand Cosmos, scale, gravity, and how it connects to Semicolon.
    =================================================================== */
 
@@ -169,7 +169,7 @@
       id: "semicolon",
       title: "04 · Cosmos ↔ Semicolon Bridge",
       duration: 12,
-      caption: "Every world in Cosmos connects directly to a programming idea in Semicolon—explore planets in 3D, then inspect loops, functions, and APIs with Ada.",
+      caption: "Every world in Cosmos connects directly to a programming idea in Semicolon—explore planets in 3D, then inspect loops, functions, and APIs with Axiom.",
       draw: function (ctx, w, h, t) {
         ctx.fillStyle = "#06040c";
         ctx.fillRect(0, 0, w, h);

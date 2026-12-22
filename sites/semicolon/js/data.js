@@ -815,7 +815,7 @@ const FAQS = [
   },
   {
     q: "What if I get stuck?",
-    a: "You will — that's the job, not a sign of failure. Read the error message properly, cut the problem in half to find where it goes wrong, then search the exact error text. If that fails, ask Ada on this site, or somewhere like Stack Overflow with your error message and the smallest piece of code that reproduces it."
+    a: "You will — that's the job, not a sign of failure. Read the error message properly, cut the problem in half to find where it goes wrong, then search the exact error text. If that fails, ask Axiom on this site, or somewhere like Stack Overflow with your error message and the smallest piece of code that reproduces it."
   }
 ];
 

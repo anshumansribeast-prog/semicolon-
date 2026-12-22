@@ -42,6 +42,67 @@
   flex: 0 0 auto;
 }
 
+.beast-quick-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  padding: 0.7rem 0.9rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(16, 11, 24, 0.55);
+}
+
+.beast-chip {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(232, 196, 122, 0.25);
+  color: #f4efe6;
+  border-radius: 6px;
+  padding: 0.35rem 0.65rem;
+  font-size: 0.78rem;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.16s, border-color 0.16s;
+}
+
+.beast-chip:hover {
+  background: rgba(232, 196, 122, 0.14);
+  border-color: rgba(232, 196, 122, 0.55);
+}
+
+.beast-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.65rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.beast-link-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: #e8c47a;
+  text-decoration: none;
+  padding: 0.25rem 0.55rem;
+  border: 1px solid rgba(232, 196, 122, 0.32);
+  border-radius: 5px;
+}
+
+.beast-link-btn:hover {
+  background: rgba(232, 196, 122, 0.12);
+}
+
+.beast-link-btn--axiom {
+  color: #82e6d0;
+  border-color: rgba(130, 230, 208, 0.32);
+}
+
+.beast-link-btn--axiom:hover {
+  background: rgba(130, 230, 208, 0.12);
+}
+
 @media (max-width: 720px) {
   #beastChat {
     width: 100%;

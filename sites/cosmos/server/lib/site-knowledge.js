@@ -75,7 +75,7 @@ function load() {
   const facts = [...read("js/facts.js").matchAll(/\{\s*cat:\s*"([^"]+)",\s*text:\s*"([^"]+)"\s*\}/g)]
     .map((m) => ({ cat: m[1], text: m[2] }));
 
-  const lessons = [...read("knowledge.html").matchAll(
+  const lessons = [...read("observatory.html").matchAll(
     /<article class="lesson card reveal" id="([^"]+)">([\s\S]*?)<\/article>/g
   )].map((m) => ({
     id: m[1],
@@ -173,10 +173,10 @@ export function relevantSiteNotes(message, page) {
     }
   }
 
-  if (room === "knowledge" || room === "learn" || /light|gravity|galaxy|big bang|redshift|observe/.test(q)) {
-    lines.push("Learn chapters:");
+  if (room === "observatory" || room === "knowledge" || room === "learn" || /light|gravity|galaxy|big bang|redshift|observe|mission|jwst|bortle/.test(q)) {
+    lines.push("Observatory chapters:");
     for (const lesson of lessons) {
-      if (room === "knowledge" || room === "learn" || q.includes(lesson.id) ||
+      if (room === "observatory" || room === "knowledge" || room === "learn" || q.includes(lesson.id) ||
           q.includes(lesson.title.toLowerCase().slice(0, 12))) {
         lines.push("- " + lesson.title + ": " + lesson.text.slice(0, 280));
       }

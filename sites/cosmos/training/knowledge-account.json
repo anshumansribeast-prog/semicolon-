@@ -22,13 +22,12 @@
       "site": "cosmos"
     },
     {
-      "id": "mira",
-      "name": "Mira",
-      "learned": 22,
-      "remaining": 59,
-      "gained": 22,
+      "id": "axiom",
+      "name": "Axiom",
+      "learned": 28,
+      "remaining": 53,
+      "gained": 28,
       "total": 81,
-      "alsoKnownAs": "Ada",
       "site": "semicolon"
     },
     {
@@ -54,6 +53,6 @@
       "site": "semicolon"
     }
   ],
-  "totalGained": 62,
-  "totalRemaining": 133
+  "totalGained": 68,
+  "totalRemaining": 127
 }

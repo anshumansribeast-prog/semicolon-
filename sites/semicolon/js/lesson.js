@@ -86,7 +86,7 @@
     next.textContent = "Track finished — go practise →";
   }
 
-  /* ---- mount Ada Live Screen Demonstration ---- */
+  /* ---- mount Axiom Live Screen Demonstration ---- */
   var screenMount = document.getElementById("adaScreenMount");
   var toggleBtn = document.getElementById("toggleScreenBtn");
   var askAdaBtn = document.getElementById("askAdaAboutLessonBtn");
@@ -95,7 +95,7 @@
   if (screenMount && typeof AdaScreenStudio !== "undefined") {
     var demoData = typeof getDemoForLesson === "function" ? getDemoForLesson(slug, n) : null;
     if (demoData) {
-      if (heading) heading.textContent = demoData.title || "Ada Live Screen Walkthrough";
+      if (heading) heading.textContent = demoData.title || "Axiom Live Screen Walkthrough";
       var studio = new AdaScreenStudio(screenMount, { demo: demoData });
 
       if (toggleBtn) {
@@ -106,7 +106,7 @@
       }
 
       if (askAdaBtn) {
-        askAdaBtn.href = "ada.html?topic=" + encodeURIComponent(lesson.title) + "&track=" + encodeURIComponent(slug);
+        askAdaBtn.href = "axiom.html?topic=" + encodeURIComponent(lesson.title) + "&track=" + encodeURIComponent(slug);
       }
     } else {
       var section = document.getElementById("adaScreenSection");

@@ -310,11 +310,11 @@ var CHALLENGES = [
 
   load(0);
 
-  /* ---- Ask Ada (same /api/ada as chat and the generator) ---- */
+  /* ---- Ask Axiom (same /api/axiom as chat and the generator) ---- */
   function showAdaReply(el, html) {
     el.hidden = false;
     el.innerHTML = html;
-    el.querySelectorAll(".ada-copy").forEach(function (btn) {
+    el.querySelectorAll(".axiom-copy, .ada-copy").forEach(function (btn) {
       btn.addEventListener("click", function () {
         var id = btn.getAttribute("data-copy");
         var code = el.querySelector('code[data-copy-src="' + id + '"]');
@@ -324,10 +324,10 @@ var CHALLENGES = [
   }
 
   async function askPracticeAda(kind, task, code, target) {
-    var api = window.AdaAPI;
+    var api = window.AxiomAPI || window.AdaAPI;
     if (!api) {
       target.hidden = false;
-      target.textContent = "Ada is not loaded.";
+      target.textContent = "Axiom is not loaded.";
       return;
     }
     var mode = kind === "solution" ? "chat" : kind;
@@ -339,7 +339,7 @@ var CHALLENGES = [
       ? "Explain the concept for this challenge in plain English. Do not dump the full solution unless a tiny fragment is needed.\n\n" + task + "\n\nStudent code:\n" + code
       : "Show a working solution because the student asked for it. Explain it briefly.\n\nChallenge:\n" + task + "\n\nTheir code:\n" + code;
     target.hidden = false;
-    target.textContent = "Ada is thinking…";
+    target.textContent = "Axiom is thinking…";
     var data = await api.ask({ mode: mode, message: message, language: "javascript" });
     showAdaReply(target, api.renderMarkdown(data.reply || api.FAIL));
   }

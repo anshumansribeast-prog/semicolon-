@@ -6,7 +6,7 @@
   <title>Learning Tracks — Semicolon</title>
   <meta name="description" content="Ten free learning tracks covering Python, web development, Git, debugging, shipping a project, and a Caesar-cipher explainer. Filter by topic, level or length.">
   <link rel="stylesheet" href="../css/style.css?v=20260823a">
-  <link rel="stylesheet" href="../css/ada-chatgpt.css?v=20261130a">
+  <link rel="stylesheet" href="../css/axiom-claude.css?v=20261221a">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%231d4ed8'/><text x='16' y='23' font-size='22' font-family='monospace' fill='white' text-anchor='middle'>;</text></svg>">
 </head>
 <body>
@@ -35,7 +35,7 @@
       <li><a class="nav-link" href="playground.html">Practice</a></li>
       <li><a class="nav-link" href="projects.html">Projects</a></li>
       <li><a class="nav-link" href="student-hub.html">My Learning</a></li>
-      <li><a class="nav-link" href="ada.html">Ada AI</a></li>
+      <li><a class="nav-link" href="axiom.html">Axiom AI</a></li>
       <li><a class="nav-link" href="blog.html">Blog</a></li>
       <li><a class="nav-link" href="about.html">About</a></li>
       <li><a class="nav-link" href="contact.html">Contact</a></li>
@@ -60,7 +60,7 @@
         Start anywhere — the beginner ones assume nothing at all.
       </p>
       <div class="btn-row" style="margin-top:1.1rem">
-        <a class="btn btn--primary" href="ada.html">Open Semicolon AI Chat</a>
+        <a class="btn btn--primary" href="axiom.html">Open Semicolon AI Chat</a>
         <a class="btn btn--ghost" href="https://cosmos.punah.pro/explore-3d.html">Try Cosmos 3D Explorer</a>
       </div>
     </div>
@@ -133,6 +133,54 @@
           <h3>"I want to be taken seriously"</h3>
           <p>Do <strong>Version Control with Git</strong> early. It's the one skill every
              team assumes you have, and it takes an afternoon.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="reference">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Developer Field Reference</span>
+        <h2>Errors, Git, HTTP &amp; Complexity in one place</h2>
+        <p>Keep this open while you build, or ask <strong>Axiom</strong> to walk through any error traceback line by line.</p>
+      </div>
+
+      <div class="grid grid-2">
+        <article class="card reveal">
+          <span class="tag tag--primary">Debugging</span>
+          <h3>Error Traceback Decoder</h3>
+          <p><strong>IndentationError / SyntaxError</strong> — Python expects consistent 4-space indentation and matching quotes, colons, or brackets on the line <em>above</em> where it pointed.</p>
+          <p style="margin-top:.55rem"><strong>TypeError: cannot read properties of null</strong> — In JavaScript, <code>document.querySelector(...)</code> returned <code>null</code> because the ID or selector did not exist in the DOM yet.</p>
+          <p style="margin-top:.55rem"><strong>KeyError / IndexError</strong> — You asked a dictionary or list for a key or index that isn't there. Use <code>dict.get(key, default)</code> or check <code>len(items)</code>.</p>
+          <p style="margin-top:.8rem"><a href="axiom.html?q=Help+me+debug+a+traceback+step+by+step">Paste a real error into Axiom →</a></p>
+        </article>
+
+        <article class="card reveal">
+          <span class="tag tag--accent">Tools</span>
+          <h3>Git &amp; Terminal Survival Commands</h3>
+          <p><code>git status</code> — Check modified, staged, and untracked files before every commit.</p>
+          <p style="margin-top:.5rem"><code>git switch -c feat/my-fix</code> — Safely branch off <code>main</code> so experiments never break working code.</p>
+          <p style="margin-top:.5rem"><code>git diff --staged</code> — Inspect every line you are about to commit before running <code>git commit -m "..."</code>.</p>
+          <p style="margin-top:.5rem"><code>python -m http.server 8000</code> — Preview any static HTML/CSS/JS folder locally without installing anything.</p>
+        </article>
+
+        <article class="card reveal">
+          <span class="tag">Web APIs</span>
+          <h3>HTTP Status Codes &amp; Fetch Checklist</h3>
+          <p><strong>200 / 201</strong> — Request succeeded (or resource created). Check <code>resp.ok</code> before parsing JSON.</p>
+          <p style="margin-top:.5rem"><strong>400 / 422</strong> — Your request body or headers didn't match what the server validated.</p>
+          <p style="margin-top:.5rem"><strong>401 / 403 / 404</strong> — Missing token (401), insufficient permission (403), or wrong route URL (404).</p>
+          <p style="margin-top:.5rem"><strong>429 / 500</strong> — Rate-limited (back off &amp; retry) or server exception (inspect backend logs).</p>
+        </article>
+
+        <article class="card reveal">
+          <span class="tag">Architecture</span>
+          <h3>Data Structure &amp; Big-O Intuition</h3>
+          <p><strong>O(1) Hash Map / Set</strong> — Looking up a key in a Python <code>dict</code> or JS <code>Map</code>/<code>Set</code> stays instant whether you have 10 or 1,000,000 entries.</p>
+          <p style="margin-top:.5rem"><strong>O(n) Single Pass</strong> — Scanning an array once with <code>for</code>, <code>map</code>, or <code>filter</code> grows linearly with input size.</p>
+          <p style="margin-top:.5rem"><strong>O(n log n) Sort</strong> — Built-in <code>sorted()</code> / <code>Array.sort()</code> runs cleanly up to hundreds of thousands of rows.</p>
+          <p style="margin-top:.5rem"><strong>O(n²) Nested Loops</strong> — Comparing every item to every other item slows rapidly; replace inner lookups with a <code>Set</code>.</p>
         </article>
       </div>
     </div>

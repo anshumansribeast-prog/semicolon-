@@ -245,7 +245,7 @@ function getDemoForLesson(trackSlug, lessonNumber) {
     lang: "python",
     code: "# Welcome to this lesson demo\nprint('Analyzing lesson concept...')\nresult = 42\nprint(f'Execution verified: {result}')",
     steps: [
-      { line: 1, narration: "Ada is walking you through this lesson's core concept.", output: "", vars: {} },
+      { line: 1, narration: "Axiom is walking you through this lesson's core concept.", output: "", vars: {} },
       { line: 2, narration: "Printing verification message to console.", output: "Analyzing lesson concept...", vars: {} },
       { line: 3, narration: "Setting up test variable.", output: "", vars: { result: "42" } },
       { line: 4, narration: "Finished! Try modifying this in the playground.", output: "Execution verified: 42", vars: { verified: "True" } }
